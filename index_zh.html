@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梁雅诗 — 设计、开发与 AI 交付作品集</title>
+<style>
+  :root { --ink:#16232b; --muted:#5d6b73; --accent:#2f7d69; --bg:#f6f8f7; --line:#dfe6e3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei","Segoe UI",-apple-system,sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.7; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:44px 6vw 36px; position:relative; }
+  .lang { position:absolute; top:22px; right:6vw; font-size:13px; }
+  .lang a { color:var(--accent); text-decoration:none; font-weight:600; border:1px solid #cbe5dd;
+            border-radius:999px; padding:4px 12px; background:#eaf4f1; }
+  .kicker { font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:700; }
+  h1 { font-family:Georgia,"Songti SC","SimSun",serif; font-size:clamp(28px,4vw,44px); margin:8px 0 6px; letter-spacing:-.5px; }
+  .sub { color:var(--muted); font-size:15px; max-width:780px; }
+  .tags { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { background:#eaf4f1; color:var(--accent); border:1px solid #cbe5dd; border-radius:999px;
+         padding:4px 12px; font-size:12px; font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:36px 24px 80px; }
+  .project { background:#fff; border:1px solid var(--line); border-radius:12px;
+             margin-bottom:34px; overflow:hidden; box-shadow:0 2px 10px rgba(20,40,35,.04); }
+  .phead { padding:24px 28px 18px; border-bottom:1px solid var(--line); display:flex;
+           flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .phead h2 { margin:0 0 4px; font-family:Georgia,"Songti SC",serif; font-size:23px; }
+  .phead .meta { font-size:13px; color:var(--muted); }
+  .pbody { padding:22px 28px 28px; }
+  .desc { margin:0 0 18px; font-size:14px; color:#33454e; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  figure { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fafbfb; }
+  figure.wide { grid-column:1 / -1; }
+  figure.wide img { max-width:920px; margin:0 auto; }
+  figure img { width:100%; height:auto; display:block; cursor:zoom-in; }
+  figcaption { padding:8px 12px; font-size:12px; color:var(--muted); background:#fff; border-top:1px solid var(--line); }
+  .links { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  a.btn { display:inline-block; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:600;
+          text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; }
+  a.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  a.btn:hover { opacity:.85; }
+  .files { margin-top:14px; font-size:12px; color:var(--muted); }
+  code { background:#eef2f1; padding:1px 5px; border-radius:4px; font-size:11px; }
+  footer { text-align:center; padding:30px 20px 50px; color:var(--muted); font-size:12px; }
+  #lb { position:fixed; inset:0; background:rgba(10,18,22,.92); display:none; z-index:99;
+        align-items:center; justify-content:center; padding:30px; cursor:zoom-out; }
+  #lb img { max-width:96vw; max-height:92vh; object-fit:contain; box-shadow:0 8px 40px rgba(0,0,0,.5); }
+  #lb .close { position:fixed; top:18px; right:24px; color:#fff; font-size:30px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang"><a href="index_en.html">English</a></div>
+  <div class="kicker">作品集 · 2026</div>
+  <h1>梁雅诗 — 设计、开发与 AI 交付</h1>
+  <div class="sub">真实全栈、前端与 AI Agent 项目的完整页面截图、可交互 Demo 与源码材料。点击任意截图可查看整页原图。</div>
+  <div class="tags">
+    <span class="tag">全栈 Web 应用</span><span class="tag">React · TypeScript · Vite</span>
+    <span class="tag">多智能体 AI</span><span class="tag">RAG 与 LLM 评估</span>
+    <span class="tag">数据可视化</span><span class="tag">Flask · Python · Postgres</span>
+  <span class="tag">医疗多 Agent AI</span><span class="tag">TinyML</span><span class="tag">历史归档</span></div>
+</header>
+<main>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>01 · DTW Phase 1 Web 调试台</h2>
+    <div class="meta">全栈量化研究工作台 · HTML/CSS Canvas + Flask REST API + Docker Postgres + 12 个 Python 模块</div>
+  </div><span class="tag">全栈</span></div>
+  <div class="pbody">
+    <p class="desc">深色四标签分析工作台：行业数据入库、DTW 模板回测、波动率代理诊断、回测历史记录。下方四张均为完整整页截图，页面数据取自项目真实验证报告。</p>
+    <div class="shots">
+      <figure><a href="01_DTW_Web_App/full_tab_data.png"><img src="01_DTW_Web_App/full_tab_data.png" alt="数据页"></a><figcaption>数据页——状态卡、10 行业入库表、归一化价格曲线</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_run.png"><img src="01_DTW_Web_App/full_tab_run.png" alt="回测页"></a><figcaption>回测页——6 张指标卡、验收标准、分组表、累计超额收益曲线</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_diagnose.png"><img src="01_DTW_Web_App/full_tab_diagnose.png" alt="诊断页"></a><figcaption>诊断页——Spearman 0.917 波动率代理结论 + 散点图</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_history.png"><img src="01_DTW_Web_App/full_tab_history.png" alt="历史页"></a><figcaption>历史页——持久化的回测记录</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="01_DTW_Web_App/showcase_tab_data.html" target="_blank">交互 Demo · 数据页</a>
+      <a class="btn" href="01_DTW_Web_App/showcase_tab_run.html" target="_blank">回测页</a>
+      <a class="btn" href="01_DTW_Web_App/showcase_tab_diagnose.html" target="_blank">诊断页</a>
+      <a class="btn" href="01_DTW_Web_App/web_index.html" target="_blank">原版前端 HTML</a>
+    </div>
+    <div class="files">材料：<code>source/</code>（12 个 Python 模块 + 配置 + docker-compose + 设计文档）、<code>outputs/</code>（7 张图、7 个 CSV、3 份 Markdown 报告）、4 张整页 PNG、4 个 Demo HTML。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>02 · 金融投顾多智能体系统</h2>
+    <div class="meta">5 个专职 Agent + Flask 后端 + 本地 LLM（Ollama）+ 券商接口 + 776 行响应式前端</div>
+  </div><span class="tag">AI 交付</span></div>
+  <div class="pbody">
+    <p class="desc">把情绪、技术面、风险、决策、执行五个 Agent 编排成一份分析报告，并生成模拟交易卡。下方整页图同时展示输入面板与完整结果区（通常分析完成后才会显示）。</p>
+    <div class="shots">
+      <figure class="wide"><a href="02_Financial_Advisor_Agent/full_page_preview.png"><img src="02_Financial_Advisor_Agent/full_page_preview.png" alt="完整结果页"></a><figcaption>完整结果页——5 张分析卡、Executive Summary、交易执行卡</figcaption></figure>
+      <figure><a href="02_Financial_Advisor_Agent/preview.png"><img src="02_Financial_Advisor_Agent/preview.png" alt="输入面板"></a><figcaption>初始输入面板</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="02_Financial_Advisor_Agent/full_page_preview.html" target="_blank">交互完整页 Demo</a>
+      <a class="btn" href="02_Financial_Advisor_Agent/index.html" target="_blank">原版前端 HTML</a>
+    </div>
+    <div class="files">材料：<code>source/</code>（Flask 应用、5 个 Agent 模块、编排器、行情抓取、券商适配、交易模拟器、requirements、README）、整页与初始截图。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>03 · Agentic Trading System（React / TypeScript）</h2>
+    <div class="meta">React + TypeScript + Vite · 592 行 App.tsx + 组件化与服务层 · 已编译生产构建</div>
+  </div><span class="tag">前端工程</span></div>
+  <div class="pbody">
+    <p class="desc">生产构建的多 Agent 交易控制台：行情总览、策略设置、4 个 Agent 状态卡、手动交易、交易绩效分析、系统日志。当前为真实数据模式（Agent 等待后端连接）。</p>
+    <div class="shots">
+      <figure class="wide"><a href="03_Agentic_Trading_Assistant/preview.png"><img src="03_Agentic_Trading_Assistant/preview.png" alt="React 控制台"></a><figcaption>完整单页截图</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="03_Agentic_Trading_Assistant/dist/index.html" target="_blank">编译产物（ES module 需通过本地 HTTP 服务打开）</a>
+    </div>
+    <div class="files">材料：<code>dist/</code>（编译后 JS/CSS/HTML）、<code>source/</code>（App.tsx、index.css、README、产品说明书、后端 app.py、配置）、整页 PNG。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>04 · LLM 与 RAG 模型评估</h2>
+    <div class="meta">13 张评估图 · ROC、混淆矩阵、集成权重扫描、prompt 与生成多样性</div>
+  </div><span class="tag">AI 评估</span></div>
+  <div class="pbody">
+    <p class="desc">对 TF-IDF、DeBERTa 与集成检测器做系统对比，含逐折 ROC、混淆矩阵与阈值扫描，是模型评估严谨性与图表设计能力的直观佐证。</p>
+    <div class="shots">
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_model_comparison_bar.png"><img src="04_LLM_RAG_Evaluation/figures/fig_model_comparison_bar.png" alt="模型对比"></a><figcaption>模型对比柱状图</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_roc_comparison.png"><img src="04_LLM_RAG_Evaluation/figures/fig_roc_comparison.png" alt="ROC 对比"></a><figcaption>ROC 曲线对比</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_ensemble_sweep.png"><img src="04_LLM_RAG_Evaluation/figures/fig_ensemble_sweep.png" alt="集成权重扫描"></a><figcaption>集成权重扫描</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_cm_comparison.png"><img src="04_LLM_RAG_Evaluation/figures/fig_cm_comparison.png" alt="混淆矩阵"></a><figcaption>混淆矩阵对比</figcaption></figure>
+    </div>
+    <div class="files">材料：<code>figures/</code>（全部 13 张 PNG）、<code>source/</code>（Python 脚本与 notebook）。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>05 · AI UX 与数据可视化——F1 进站策略</h2>
+    <div class="meta">21 张可视化产出 · 分布、相关性、特征重要性、预测散点、模型曲线</div>
+  </div><span class="tag">数据可视化</span></div>
+  <div class="pbody">
+    <p class="desc">在 Jupyter 中完成的端到端探索性与预测性可视化，将 AI UX 与数据可视化设计原则应用于 F1 进站数据分析。</p>
+    <div class="shots">
+      <figure><a href="05_AI_UX_DataViz/pitstop/03_feature_importance.png"><img src="05_AI_UX_DataViz/pitstop/03_feature_importance.png" alt="特征重要性"></a><figcaption>特征重要性</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/pitstop/01_duration_distribution.png"><img src="05_AI_UX_DataViz/pitstop/01_duration_distribution.png" alt="时长分布"></a><figcaption>进站时长分布</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/pitstop/04_prediction_scatter.png"><img src="05_AI_UX_DataViz/pitstop/04_prediction_scatter.png" alt="预测散点"></a><figcaption>预测散点</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/model_eval/Feature importance.png"><img src="05_AI_UX_DataViz/model_eval/Feature importance.png" alt="模型评估"></a><figcaption>模型评估</figcaption></figure>
+    </div>
+    <div class="files">材料：<code>pitstop/</code>（17 张 PNG）、<code>model_eval/</code>（4 张 PNG）、<code>source/</code>（3 个 notebook）。另有 <code>06_Design_Assets/</code>（47 张 UI 与可视化参考截图）。</div>
+  </div>
+</section>
+
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>07 · ReproJourney — 医疗多 Agent AI 系统</h2>
+    <div class="meta">4 个角色前端（Portal / 患者端 / 医生端 / 审计端）· 28 张真实界面证据 · 多 Agent + RAG + 同意门控 + 哈希审计链后端</div>
+  </div><span class="tag">AI 交付 · 全栈</span></div>
+  <div class="pbody">
+    <p class="desc">全套 AI 交付最完整的项目：OCR 报告提取、结构化确认卡、规则高风险分诊、带指南引用的 RAG 回答、共享前同意门控、跨患者 403 隔离、可校验的审计哈希链。四套独立前端对应四种角色，后端为 Python Agent / API / Repository 服务与 Docker Postgres。</p>
+    <div class="shots">
+      <figure><a href="07_ReproJourney_Healthcare/login_page.png"><img src="07_ReproJourney_Healthcare/login_page.png" alt="登录页"></a><figcaption>完整 Portal / 登录页渲染（来自真实前端）</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/A1_typed_normal_values_confirmation_card.png"><img src="07_ReproJourney_Healthcare/evidence/A1_typed_normal_values_confirmation_card.png" alt="确认卡"></a><figcaption>患者端 — 结构化提取与确认卡</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/D2_four_symptoms_high_risk_notice.png"><img src="07_ReproJourney_Healthcare/evidence/D2_four_symptoms_high_risk_notice.png" alt="高风险提示"></a><figcaption>高风险分诊提示（含依据与医护详情）</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/G4_penicillin_allergy_answer.png"><img src="07_ReproJourney_Healthcare/evidence/G4_penicillin_allergy_answer.png" alt="引用回答"></a><figcaption>基于指南来源、带引用的 RAG 回答</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/H8_audit_hash_chain_verified.png"><img src="07_ReproJourney_Healthcare/evidence/H8_audit_hash_chain_verified.png" alt="审计链"></a><figcaption>治理 — 审计哈希链校验通过</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="07_ReproJourney_Healthcare/evidence_gallery_zh.html" target="_blank">完整界面证据画廊 · 28 张</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/frontend/app/index.html" target="_blank">患者端应用</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/frontend/clinician/index.html" target="_blank">医生端应用</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/docs/Group_Project_Report.pdf" target="_blank">项目报告 PDF</a>
+    </div>
+    <div class="files">材料：<code>frontend/</code>（28 个文件：4 套应用、CSS、JS 模块）、<code>evidence/</code>（28 张真实评估记录高清截图）、<code>source/</code>（agents、api、repositories、services、schemas、RAG/knowledge、llm、db 迁移、scripts、docs、15 个测试）、<code>docs/</code>（报告、1.0 架构、PRD、评估表、工作流文档）。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>08 · RAG Design Instructor（AI in Architect）</h2>
+    <div class="meta">12 个 Python 模块 · 5 份中文建筑设计规范 PDF 知识库 · 模板驱动的报告与 PPTX 生成</div>
+  </div><span class="tag">RAG / AI 交付</span></div>
+  <div class="pbody">
+    <p class="desc">面向建筑设计规范的检索增强助手：意图路由与关键词抽取 → 规范分块上的混合检索 → 章节生成 → 模板驱动导出 Markdown / PPTX 报告。对应硕士项目 AI in Architect；下方架构图依据项目自身 README 重建。</p>
+    <div class="shots">
+      <figure class="wide"><a href="08_RAG_DesignInstructor/architecture.png"><img src="08_RAG_DesignInstructor/architecture.png" alt="架构图"></a><figcaption>完整系统架构 — 用户查询 → RAG 引擎 → 知识库与 Skill 系统 → 章节生成器 → 交付物</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="08_RAG_DesignInstructor/architecture.html" target="_blank">可交互架构页</a>
+      <a class="btn" href="08_RAG_DesignInstructor/source/readme.md" target="_blank">项目 README</a>
+      <a class="btn" href="08_RAG_DesignInstructor/templates/栏杆专题汇报.pptx" target="_blank">报告模板示例 PPTX</a>
+    </div>
+    <div class="files">材料：<code>source/</code>（12 个 Python 模块 + config.yaml + readme）、<code>templates/</code>（railing_guide 配置与 main.md + PPTX 报告模板）。5 份规范 PDF 与其余大体积 PPTX（24 MB / 53 MB）因体积保留在原工程。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>09 · TinyML 摔倒检测（Embedded AI）</h2>
+    <div class="meta">Arduino Nano 33 BLE Sense · IMU 数据采集 · 10+ 个 CNN / LSTM notebook 迭代 · int8 量化 TFLite 模型 + Arduino 推理 sketch</div>
+  </div><span class="tag">嵌入式 AI</span></div>
+  <div class="pbody">
+    <p class="desc">基于加速度计数据的端侧摔倒检测：BLE 数据采集、1D/2D CNN 与 Conv+LSTM 多版本模型、量化优化流水线、导出的 float32 与 int8 TFLite 模型，以及 <code>.ino</code> 推理 sketch。即简历中基于 nano 33 ble sense 的 Embedded AI 项目。</p>
+    <div class="shots">
+      <figure><a href="09_TinyML_Fall_Detection/report_cover.png"><img src="09_TinyML_Fall_Detection/report_cover.png" alt="报告封面"></a><figcaption>项目报告首页</figcaption></figure>
+      <figure><a href="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png"><img src="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png" alt="开发板"></a><figcaption>Nano 33 BLE Sense 开发板笔记</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="09_TinyML_Fall_Detection/source/test/Report_FallDetection_LYS.pdf" target="_blank">完整报告 PDF</a>
+    </div>
+    <div class="files">材料：<code>source/</code>（50 个文件 — ver1.0–ver4.0 的 notebooks、<code>.ino</code>、<code>model.h</code>、float32/int8 <code>.tflite</code>、采集与优化脚本、报告 PDF），2 张预览图。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>10 · 应用 AI 课程项目合集</h2>
+    <div class="meta">CA6000 / 6001 / 6003 / 6111 / 6121 / 6128 · notebooks、小组报告、演示文稿与可视化输出</div>
+  </div><span class="tag">机器学习与可视化</span></div>
+  <div class="pbody">
+    <p class="desc">硕士课程项目合集：人类动作识别、海啸预测（9 张图 + 报告 + PPT）、数据治理与偏差缓解、AI 伦理与治理框架、AI 项目管理，以及 9 个深度学习 notebook（CNN、RNN、Transformer、ResNet）。作为 ML 评估与图表设计的能力广度佐证。</p>
+    <div class="shots">
+      <figure><a href="10_Applied_AI_Coursework/6001_tsunami/graph/map.png"><img src="10_Applied_AI_Coursework/6001_tsunami/graph/map.png" alt="海啸分布"></a><figcaption>海啸预测 — 地理分布</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6001_tsunami/graph/correlation.png"><img src="10_Applied_AI_Coursework/6001_tsunami/graph/correlation.png" alt="相关性"></a><figcaption>特征相关性矩阵</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6003/LC_lending_data.png"><img src="10_Applied_AI_Coursework/6003/LC_lending_data.png" alt="借贷数据"></a><figcaption>数据治理 — 借贷数据剖析</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6111/Top_10_Governance_Frameworks.png"><img src="10_Applied_AI_Coursework/6111/Top_10_Governance_Frameworks.png" alt="治理框架"></a><figcaption>AI 治理框架总览</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="10_Applied_AI_Coursework/6001_tsunami/Group_Project_Report.pdf" target="_blank">海啸预测小组报告 PDF</a>
+      <a class="btn" href="10_Applied_AI_Coursework/6001_tsunami/Tsunami_Presentation.pptx" target="_blank">演示文稿 PPTX</a>
+      <a class="btn" href="10_Applied_AI_Coursework/6000/Human_Action_Recognition_Report.pdf" target="_blank">动作识别报告</a>
+    </div>
+    <div class="files">材料：<code>6000/</code>（报告、2 脚本、11 notebooks）、<code>6001_tsunami/</code>（9 图、3 脚本、notebook、报告、PPTX）、<code>6003/</code>（作业 PPTX、2 图、baseline notebook）、<code>6111/</code>、<code>6121/</code>、<code>6128/</code>（9 notebooks）。</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>11 · 归档 — 2025 年以前的产品与可视化成果</h2>
+    <div class="meta">2019–2024 · 数据决策大屏、数据资产目录、Axure 原型体系、作品集 PDF</div>
+  </div><span class="tag">历史归档</span></div>
+  <div class="pbody">
+    <p class="desc">硕士之前的工作成果：B 端平台 UI、深色分析大屏，以及完整的 Axure 原型体系（大屏设计器、元数据、权限、报表）。<strong>作为背景材料列出，不是本轮主推服务方向</strong>；当前接单重点仍是 01–10 的设计、开发与 AI 交付。</p>
+    <div class="shots">
+      <figure><a href="11_Archive_Pre2025/dashboard_decision_analysis.png"><img src="11_Archive_Pre2025/dashboard_decision_analysis.png" alt="大屏"></a><figcaption>「数据决策分析」CRM 售后分析大屏 — KPI 卡、饼图、柱图、趋势线</figcaption></figure>
+      <figure><a href="11_Archive_Pre2025/data_asset_catalog.png"><img src="11_Archive_Pre2025/data_asset_catalog.png" alt="资产目录"></a><figcaption>数据资产管理平台 — 元数据目录、树形导航与分页</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="11_Archive_Pre2025/portfolio_2023.pdf" target="_blank">2023 作品集 PDF</a>
+      <a class="btn" href="11_Archive_Pre2025/README.md" target="_blank">归档清单与 Axure 原件路径</a>
+    </div>
+    <div class="files">材料：4 张界面图、<code>portfolio_2023.pdf</code>、<code>screen_designer_feature_list.xlsx</code>、<code>data_management.xmind</code>、3 份项目说明文档、<code>README.md</code>（列出未复制的 286 MB Axure <code>.rp</code> 原件路径）。</div>
+  </div>
+</section>
+
+</main>
+<footer>梁雅诗 · 作品集索引 · 点击任意整页截图可查看原始分辨率大图</footer>
+<div id="lb"><span class="close">×</span><img id="lbimg" src="" alt=""></div>
+<script>
+document.querySelectorAll('figure a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); document.getElementById('lbimg').src = a.getAttribute('href');
+  document.getElementById('lb').style.display = 'flex';
+}));
+document.getElementById('lb').addEventListener('click', () => document.getElementById('lb').style.display = 'none');
+</script>
+</body>
+</html>

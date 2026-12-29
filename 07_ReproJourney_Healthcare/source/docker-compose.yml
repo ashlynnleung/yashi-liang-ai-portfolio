@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: reprojourney-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-reprojourney_local}
+      POSTGRES_DB: ${DB_NAME:-maternal_health}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - reprojourney-postgres-data:/var/lib/postgresql/data
+      - ./db/migrations/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  reprojourney-postgres-data:

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RAG Design Instructor — Architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:34px 40px;background:#f7f8fa;font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c2b33}
+h1{font-family:Georgia,serif;font-size:26px;margin:0 0 6px}.sub{color:#60707a;font-size:13px;margin-bottom:26px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.box{width:640px;max-width:100%;background:#fff;border:1px solid #dde5e9;border-left:4px solid #2f7d69;border-radius:8px;padding:13px 18px;box-shadow:0 2px 8px rgba(20,40,50,.05)}
+.box .t{font-weight:700;font-size:14px}.box .d{font-size:12px;color:#5d6b73;margin-top:3px}
+.box.in{border-left-color:#6d4bd8}.box.out{border-left-color:#d98b3a}
+.arrow{height:26px;display:flex;align-items:center;justify-content:center;color:#2f7d69;font-size:18px}
+.cols{display:flex;gap:14px;width:640px;max-width:100%;margin:0 auto}
+.cols .box{width:auto;flex:1}
+.foot{margin-top:22px;font-size:12px;color:#60707a;max-width:640px}
+</style></head><body>
+<h1>RAG Design Instructor — System Architecture</h1>
+<div class="sub">AI in Architect · retrieval-augmented design-guideline and report generation over Chinese building-code PDFs</div>
+<div class="flow">
+  <div class="box in"><div class="t">User query</div><div class="d">e.g. "混凝土配筋率？生成报告" — intent router + keyword extraction (<code>main.py</code>, <code>intent_router.py</code>)</div></div>
+  <div class="arrow">↓</div>
+  <div class="box"><div class="t">RAG engine</div><div class="d">Hybrid search over chunked building codes · retrieval scheduler · reranking (<code>rag_engine.py</code>, <code>retrieval_scheduler.py</code>)</div></div>
+  <div class="arrow">↓</div>
+  <div class="cols">
+    <div class="box"><div class="t">Knowledge library</div><div class="d">5 code PDFs: 住宅/中小学/无障碍/栏杆/民用建筑统一标准 · chunking + embedding</div></div>
+    <div class="box"><div class="t">Skill system</div><div class="d">Template-triggered report skills (<code>skill_system.py</code>, <code>template_parser.py</code>)</div></div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="box"><div class="t">Chapter generator</div><div class="d">Template-driven chapter assembly with citations (<code>chapter_generator.py</code>, <code>template_manager.py</code>)</div></div>
+  <div class="arrow">↓</div>
+  <div class="box out"><div class="t">Deliverables</div><div class="d">Design guideline answer · Markdown/PPTX report export (<code>report_generator.py</code>, <code>report_exporter.py</code>) · railing_guide template</div></div>
+</div>
+<div class="foot">12 Python modules + <code>config.yaml</code> · template set with retrieval markers · PPTX report templates. Architecture reconstructed from the project's <code>readme.md</code>.</div>
+</body></html>

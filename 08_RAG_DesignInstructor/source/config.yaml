@@ -1,0 +1,31 @@
+# config.yaml
+rag:
+  embedding_model: "BAAI/bge-large-zh-v1.5"
+  ollama_model: "qwen2.5:7b"
+  ollama_host: "http://localhost:11434"
+  chroma_path: "./chroma_db"
+  library_dir: "./library"
+  reports_dir: "./reports"
+  templates_dir: "./templates"
+
+retrieval:
+  default_top_k: 5
+  vector_weight: 0.6
+  bm25_weight: 0.4
+  max_parallel_tasks: 5
+
+generation:
+  temperature: 0.1
+  max_tokens_per_chapter: 1500
+  timeout: 60
+
+templates:
+  design_guideline:
+    name: "设计指引报告"
+    description: "生成标准设计指引报告"
+  inspection:
+    name: "验收检查报告"
+    description: "生成验收检查报告"
+  calculation:
+    name: "计算书"
+    description: "生成设计计算书"

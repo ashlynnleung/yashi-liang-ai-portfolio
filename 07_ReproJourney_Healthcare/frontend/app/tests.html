@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pip front-end checks</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;max-width:860px}li.ok{color:#1b7f5e}li.bad{color:#b3352a;font-weight:700}code{background:#eee;padding:1px 4px}</style></head>
+<body><h1>Front-end checks (format.js)</h1><p>Open <code>/app/tests.html</code>. All lines should be green.</p><ul id="out"></ul>
+<script type="module">
+import * as F from './js/format.js';
+const out = document.getElementById('out'); let fails = 0;
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function t(name, fn) { let ok = false, msg = ''; try { ok = fn() === true; } catch (e) { msg = e.message; } if (!ok) fails++; const li = document.createElement('li'); li.className = ok ? 'ok' : 'bad'; li.textContent = (ok ? '✓ ' : '✗ ') + name + (msg ? ' — ' + msg : ''); out.append(li); }
+
+t('esc escapes markup and quotes', () => F.esc('<b a="1">&\'</b>') === '&lt;b a=&quot;1&quot;&gt;&amp;&#39;&lt;/b&gt;');
+t('blood pressure pair becomes one row with mmHg', () => eq(F.metricRows({ systolic_bp: 168, diastolic_bp: 112 }), [{ label: 'Blood pressure', value: '168 / 112 mmHg' }]));
+t('fasting glucose is mmol/L; value kept as-is', () => eq(F.metricRows({ fasting_glucose: 5.6 }), [{ label: 'Fasting blood sugar', value: '5.6 mmol/L' }]));
+t('unit suffix gives the unit and a clean label', () => eq(F.metricRows({ hemoglobin_g_dl: 10.2 }), [{ label: 'Hemoglobin', value: '10.2 g/dL' }]));
+t('platelet decimal is kept', () => F.metricRows({ platelet_count_k_ul: 150.5 })[0].value === '150.5 ×10³/µL');
+t('unit not stated is said, never guessed', () => F.metricRows({ mystery_index: 3.3 })[0].value === '3.3 (unit not stated)');
+t('flagged unknown/unsupported units are explained', () => { const r = F.metricRows({ fasting_glucose_unit_unknown: 5.6, platelet_count_unit_unsupported: 150000 }); return r[0].value === '5.6 (unit not stated)' && r[1].value === '150000 (unit not supported)'; });
+t('dates, hospital names and non-numeric text are skipped', () => F.metricRows({ report_date: '2026-10-01', hospital_name: 'X', note: 'text' }).length === 0);
+t('a lone systolic value is not merged', () => F.metricRows({ systolic_bp: 150 }).length === 1);
+t('risk wording mirrors the four Agent 4 levels', () => F.riskOf('HIGH').lead === 'Seek medical care soon' && F.riskOf('MODERATE').lead === 'Keep a close watch' && F.riskOf('LOW').tag === 'LOW' && F.riskOf('nope').tag === 'UNKNOWN');
+t('splitAnswer separates sources and strips a leading notice', () => { const r = F.splitAnswer('[Risk notice: HIGH] x\n\nAnswer [1].\n\n---\nSources:\n[1] Doc A\n[2] Doc B', '[Risk notice: HIGH] x'); return r.text === 'Answer [1].' && eq(r.sources, ['[1] Doc A', '[2] Doc B']); });
+t('splitAnswer leaves plain text alone', () => eq(F.splitAnswer('Just text', null), { text: 'Just text', sources: [] }));
+t('citations become chips, text stays escaped', () => F.citeHtml('a <i> [1]') === 'a &lt;i&gt; <span class="cite">1</span>');
+t('proposalsOf finds direct and merged proposals', () => F.proposalsOf({ evidence: [{ pending_id: 'a' }, { x: 1 }], merged_pending_changes: [{ pending_id: 'b' }] }).length === 2);
+t('report proposal is described in plain rows with a reading-quality hint', () => { const d = F.describeProposal({ target_table: 'reports', new_value: { extracted_data: { systolic_bp: 168, diastolic_bp: 112 }, ocr_confidence: 0.9, report_date: '2026-10-01' } }); return d.kind === 'report' && d.rows[0].value === '168 / 112 mmHg' && F.readingQuality(d.quality) === 'I could read this clearly'; });
+t('symptom proposal rows', () => { const d = F.describeProposal({ target_table: 'symptoms', new_value: { symptom: 'vaginal_bleeding', severity: 'unknown' } }); return d.rows[0].value === 'vaginal bleeding' && d.rows[1].value === 'not said'; });
+t('reading quality never shows a raw score', () => !/\d/.test(F.readingQuality(0.5)) && F.readingQuality(null) === null);
+t('week from due date', () => F.weekAt('2026-10-01', '2027-01-07') === 26 && F.weekAt(null, '2027-01-07') === null);
+t('error text: unreachable server and known codes', () => F.errorText({ status: 0, message: 'down' }) === 'down' && F.errorText({ status: 403, code: 'consent_denied' }).includes('off in your choices') && F.errorText({ status: 500, message: 'x' }) === 'x');
+const s = document.createElement('p'); s.innerHTML = fails ? `<b style="color:#b3352a">${fails} failed</b>` : '<b style="color:#1b7f5e">All passed</b>'; s.id = 'summary'; document.body.prepend(s);
+</script></body></html>

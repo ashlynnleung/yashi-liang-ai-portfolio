@@ -1,0 +1,29 @@
+name: "栏杆防护设施设计指引"
+description: "生成栏杆防护设施的完整设计指引，包含防护高度、材料选型、结构计算、节点构造等"
+version: "1.0"
+
+chapters:
+  - id: "height_req"
+    title: "第一章 防护高度要求"
+  - id: "stair_handrail"
+    title: "第二章 楼梯与台阶扶手"
+  - id: "special_areas"
+    title: "第三章 特殊部位防护要求"
+  - id: "material_selection"
+    title: "第四章 栏杆材料选型"
+  - id: "structural_calc"
+    title: "第五章 结构设计计算要求"
+  - id: "node_design"
+    title: "第六章 节点构造与防腐"
+  - id: "inspection"
+    title: "第七章 检测与验收要求"
+  - id: "checklist"
+    title: "第八章 设计检查清单"
+  - id: "appendix"
+    title: "第九章 规范条文索引"
+
+retrieval_config:
+  default_top_k: 5
+  chapter_top_k:
+    material_selection: 8
+    appendix: 10

@@ -1,0 +1,14 @@
+/* Additions for the real audit page (the look comes from styles.css, taken from the approved design). */
+.wrap-inner{display:grid;gap:14px}
+.login{max-width:560px;margin:8px auto;padding:20px 22px;display:grid;gap:10px}
+.login h2{margin:0}.login form{display:grid;gap:8px}
+.login input{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px;font:inherit;min-width:0}
+.login code{background:var(--paper2);padding:1px 5px;border-radius:4px}
+.err{color:var(--crit);font-weight:600;min-height:1.2em}
+.banner-err{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--crit-soft);color:var(--crit);border:1px solid var(--crit);border-radius:10px;padding:10px 14px;font-weight:600}
+.banner-err button{border:0;background:var(--crit);color:var(--paper);border-radius:8px;padding:6px 12px;font-weight:600}
+.empty{color:var(--muted)}
+.pad{padding:0 16px 12px}
+.filters .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.ok-text{color:var(--ok);font-weight:700}.bad-text{color:var(--crit);font-weight:700}
+.filters{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}

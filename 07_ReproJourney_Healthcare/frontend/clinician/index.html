@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReproJourney Clinician View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/clinician-app/styles.css">
+<link rel="stylesheet" href="/clinician-app/app.css">
+</head>
+<body data-role="clinician">
+<div class="wrap">
+  <section class="top">
+    <div class="logo"><i></i>ReproJourney <span class="eyebrow" style="margin-left:4px">clinician view</span></div>
+    <span class="role">ROLE · CLINICIAN</span>
+    <span class="mono" style="font-size:12px;color:var(--muted)">You only see what each patient allowed to be shared. Pseudonymous IDs.</span>
+    <span class="sp"></span>
+    <span class="pill" id="who" hidden></span>
+    <button class="tbtn" id="signout" hidden>Sign out</button>
+    <button class="tbtn" id="theme" aria-label="Toggle theme">◐</button>
+  </section>
+
+  <!-- sign in (a shared bearer token per role: prototype access, not real accounts) -->
+  <section class="card login" id="login" hidden>
+    <h2>Sign in as clinician</h2>
+    <p class="meta">Enter the clinician access token from the server’s <code>.env</code> (<code>CLINICIAN_TOKEN</code>): only the 64 characters after the equals sign, nothing else. It is kept in this tab only and cleared when you close it.</p>
+    <form id="loginForm">
+      <label for="tok" class="eyebrow">Access token</label>
+      <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="64 characters" required>
+      <label for="rid" class="eyebrow">Your name or ID (shown to the patient with your reply)</label>
+      <input id="rid" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Dr Lim (on-call obstetrics)" required>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="tbtn pri" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <div class="banner-err" id="err" hidden></div>
+
+  <div class="layout" id="main" hidden>
+    <section class="card" aria-label="Hand-off queue">
+      <div class="qh">
+        <button data-f="pending" aria-pressed="true">Waiting (<span id="nP">0</span>)</button>
+        <button data-f="replied" aria-pressed="false">Replied (<span id="nR">0</span>)</button>
+        <button id="refresh" class="refresh" aria-label="Refresh the queue" title="Refresh">↻</button>
+      </div>
+      <div id="queue" aria-live="polite"></div>
+    </section>
+    <section class="card" aria-label="Case" id="case"><div class="body empty">Select a case.</div></section>
+  </div>
+</div>
+<script type="module" src="/shared/demo-nav.js"></script>
+<script type="module" src="/clinician-app/js/main.js"></script>
+</body>
+</html>

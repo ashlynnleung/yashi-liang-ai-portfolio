@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReproJourney Pip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-role="patient">
+<div class="app">
+  <header>
+    <div class="brand" id="brand"></div>
+    <nav class="top" role="tablist" aria-label="Sections">
+      <button role="tab" data-v="home" aria-selected="true">Home</button>
+      <button role="tab" data-v="chat" aria-selected="false">Chat</button>
+      <button role="tab" data-v="journey" aria-selected="false">My journey</button>
+      <button role="tab" data-v="records" aria-selected="false">My records</button>
+      <button role="tab" data-v="profile" aria-selected="false">My profile</button>
+    </nav>
+    <span class="sp"></span>
+    <span class="pill" id="userChip" title="Current patient"></span>
+    <button class="icon" id="theme" aria-label="Switch light or dark">◐</button>
+  </header>
+
+  <div class="strip" id="strip" role="status"><span id="stripFlag"></span><span class="lead" id="stripLead"></span><span class="act" id="stripAct"></span><button id="stripBtn">See why</button></div>
+  <div class="stalebar" id="staleBar" hidden role="status"><span><b>Your latest records haven’t been checked yet.</b> I can check your risk level whenever you want.</span><button id="staleBtn">Check my risk</button></div>
+  <div class="banner-err" id="loadErr" hidden></div>
+
+  <main>
+    <!-- HOME -->
+    <section class="view v-home on" id="v-home">
+      <div class="card hero">
+        <div id="pipBig"></div>
+        <div class="txt">
+          <h1 id="helloTitle">Hi, I’m Pip. I’ll walk through your pregnancy with you.</h1>
+          <p>Share your reports, tell me how you feel, ask what you don’t understand, and I’ll keep it all in one place and watch for warning signs. I never save anything without your OK, and I’m not a doctor.</p>
+          <div class="rowbtns"><button class="btn pri" data-go="chat">Open chat</button><button class="btn" id="homeSample">Try a sample report</button></div>
+        </div>
+      </div>
+      <div class="journey" id="journey"></div>
+      <div class="ribbon" aria-label="Your pregnancy journey"><span>Record</span><i>→</i><span>Ask</span><i>→</i><span>Understand</span><i>→</i><span>Track</span><i>→</i><span>Watch</span><i>→</i><span>Follow up or escalate</span></div>
+      <div class="card pad" style="display:grid;gap:12px">
+        <div><h2>How I rate your risk</h2><div class="meta">After every saved report or symptom I check a fixed rule table and give one of four levels. I never diagnose.</div></div>
+        <div class="legend">
+          <div class="l1"><b>🟢 Low</b><span>Nothing needing action was found. Keep to routine check-ups.</span></div>
+          <div class="l2"><b>🚩 Moderate</b><span class="redtxt" style="color:var(--butter-ink)">Keep a close watch.</span><span>Book a follow-up as advised and keep recording how you feel.</span></div>
+          <div class="l3"><b>🚩 High</b><span class="redtxt">Seek medical care soon.</span><span>Contact your obstetrician or go to the hospital. I flag it for human review.</span></div>
+          <div class="l4"><b>⚪ Not enough information</b><span>Tell me what’s missing and I’ll check again.</span></div>
+        </div>
+      </div>
+      <div class="card pad honest">
+        <b>What this prototype does today</b>
+        <ul>
+          <li>Reads PDF or photo reports (the text on them) and saves nothing until you confirm.</li>
+          <li>Answers questions from 10 trusted guideline sources, with numbered references.</li>
+          <li>Runs a rule-based risk check, and flags high-risk cases for human review.</li>
+          <li>If the check shows Moderate or High risk, I offer to send a short summary to a doctor in a standard medical format (HL7 FHIR), and send it only if you say yes. Their short reply shows up here. Hand-off goes to a simulated clinician inbox: <b>no real doctor is contacted.</b> Diagnosis, medication doses and treatment choices are out of scope.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view v-chat" id="v-chat">
+      <div class="card chat">
+        <div class="chat-top">
+          <span id="pipTop"></span>
+          <div><h2>Pip</h2><div class="meta">Your pregnancy companion. I never save anything without your OK.</div></div>
+          <button class="btn sm" id="clearChat" style="margin-left:auto;position:relative;z-index:2" title="Remove this conversation from this browser">Clear conversation</button>
+          <svg class="deco" viewBox="0 0 260 74" aria-hidden="true"><g fill="var(--surface)" opacity=".9"><ellipse cx="190" cy="48" rx="34" ry="14"/><ellipse cx="170" cy="42" rx="20" ry="14"/><ellipse cx="208" cy="40" rx="18" ry="12"/></g><g fill="var(--butter)"><path d="M92 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M236 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g><path d="M130 52a16 16 0 1 0 14 22 13 13 0 0 1-14-22z" fill="var(--pink)"/></svg>
+        </div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <form class="composer" id="form">
+          <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,application/pdf,image/*" hidden>
+          <button type="button" class="icon" id="attach" aria-label="Share a report" title="Share a report (PDF or photo)">＋</button>
+          <button type="button" class="icon" id="typeNums" aria-label="Type my numbers" title="Type my numbers (blood pressure, glucose, …)">123</button>
+          <input id="msg" autocomplete="off" placeholder="Ask me anything, tell me how you feel, or share a report" aria-label="Message">
+          <button class="btn pri" id="send" type="submit">Send</button>
+        </form>
+      </div>
+      <aside class="today" aria-label="Today">
+        <div class="card pad hello">
+          <svg class="ring" viewBox="0 0 150 150" role="img" id="ringSvg" aria-label="Pregnancy week"></svg>
+          <div class="wk" id="dueText"></div>
+        </div>
+        <div class="status" id="status" data-l="UNKNOWN"><span id="pipStatus"></span><div><div class="rkhead"><span id="rkTag" class="rk UNKNOWN">UNKNOWN</span></div><b id="stT" style="margin-top:6px"></b><span id="stS"></span></div></div>
+        <div class="card pad" id="hoCard"><div class="eyebrow">With a doctor</div><div id="hoState" class="meta" style="margin-top:6px"></div></div>
+        <div class="card pad"><div class="eyebrow">Blood pressure</div><svg id="spark" viewBox="0 0 330 170" width="100%" role="img" aria-label="Blood pressure over time"></svg><div class="meta" id="sparkNote"></div></div>
+        <div class="card pad"><div class="eyebrow">Waiting for your OK</div><div id="pending" class="meta" style="margin-top:6px">Nothing waiting.</div></div>
+        <div class="rowbtn"><button class="mini" data-go="journey"><b>My journey</b><span class="meta">Timeline</span></button><button class="mini" data-go="profile"><b>My profile</b><span class="meta">Details</span></button></div>
+      </aside>
+    </section>
+
+    <!-- MY JOURNEY -->
+    <section class="view v-journey" id="v-journey">
+      <div class="card pad"><h2>My journey</h2><div class="meta">Your reports, symptoms, questions and doctor replies, in order.</div><ul class="tl" id="tl"></ul></div>
+      <div class="stack">
+        <div class="card pad"><h2>Blood pressure over time</h2><div class="meta" style="margin-bottom:6px">From the reports you saved. The shaded bands show where care teams usually want a closer look at the top number.</div><svg id="spark2" viewBox="0 0 330 170" width="100%" role="img" aria-label="Blood pressure over time"></svg>
+          <details class="more"><summary>Details for your care team</summary><div class="audit"><span><b>R-RP-05</b> systolic ≥ 140 mmHg (diastolic ≥ 90) → worth a check</span><span><b>R-RP-06</b> systolic ≥ 160 mmHg (diastolic ≥ 110) → needs prompt care</span><span>Source: rule table v1 (course prototype, not medical advice)</span></div></details></div>
+        <div class="card pad"><h2>Latest results you confirmed</h2><table class="vals" id="vals"></table><div class="chips" id="valChips" style="margin-top:10px"></div><div style="margin-top:10px"><button class="btn sm" data-go="records">See all my records</button></div></div>
+      </div>
+    </section>
+
+    <!-- MY RECORDS -->
+    <section class="view v-records" id="v-records">
+      <div class="card pad rec-list">
+        <div class="rec-head">
+          <div><h2>My records</h2><div class="meta">Everything you saved, newest first. Open one to see it, correct it or withdraw it.</div></div>
+          <div class="rec-add"><button class="btn sm pri" id="recType">+ Type my numbers</button><button class="btn sm" id="recUpload">+ Upload a report</button></div>
+        </div>
+        <div class="rec-tools">
+          <input class="field" id="recSearch" type="search" placeholder="Search by name, date or source" aria-label="Search my records" autocomplete="off">
+          <div class="chips" id="recFilters" role="group" aria-label="Show">
+            <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="report" aria-pressed="false">Reports</button><button class="chip" data-f="symptom" aria-pressed="false">Symptoms</button><button class="chip" data-f="withdrawn" aria-pressed="false">Withdrawn</button>
+            <span class="meta" id="recCount" style="margin-left:auto"></span>
+          </div>
+        </div>
+        <ul class="rec-queue" id="recQueue" aria-label="Your records"></ul>
+        <div class="meta">New records appear here once you confirm them in the chat.</div>
+      </div>
+      <div class="card pad rec-detail" id="recDetail" aria-live="polite"></div>
+    </section>
+
+    <!-- MY PROFILE -->
+    <section class="view v-profile" id="v-profile">
+      <div class="stack">
+        <div class="card pad"><h2>About you</h2><div class="meta" style="margin-bottom:6px">Changes are saved only after you confirm them.</div><table class="vals kv" id="aboutTbl"></table></div>
+        <div class="card pad"><h2>Your choices</h2><table class="vals" id="choicesTbl"></table><div class="meta" style="margin-top:8px">Hand-off goes to a simulated clinician inbox in this prototype. You can turn sharing with a doctor on or off here at any time.</div></div>
+      </div>
+      <div class="stack">
+        <div class="card pad"><h2>Your account</h2><div class="meta" style="margin-bottom:8px">Log out when you share this device. Your records stay saved.</div><button class="btn" id="logout">Log out</button></div>
+        <div class="card pad"><h2>Your pregnancy</h2><table class="vals" id="pregTbl"></table></div>
+        <div class="card pad"><h2>Health history</h2><table class="vals" id="histTbl"></table><div class="meta" style="margin-top:8px">Pip uses this when you ask about medicines.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Sections"><button data-v="home" aria-selected="true">Home</button><button data-v="chat" aria-selected="false">Chat</button><button data-v="journey" aria-selected="false">Journey</button><button data-v="records" aria-selected="false">Records</button><button data-v="profile" aria-selected="false">Profile</button></nav>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sheet" id="sheet"></div></div>
+<div class="demo"><div class="pop" id="pop" hidden>
+  <div class="eyebrow">Quick tries</div>
+  <button class="btn" id="dSample">1 · Share a sample report</button>
+  <button class="btn" id="dAsk">2 · Ask about the blood result</button>
+  <button class="btn" id="dBleed">3 · Describe bleeding</button>
+  <button class="btn" id="dPhoto">4 · Share a sample phone photo</button>
+  <button class="btn" id="dType">5 · Type my numbers</button>
+  <button class="btn" id="dCbc">6 · Share a sample blood count (CBC)</button>
+  <button class="btn" id="dVisit">7 · Share a sample antenatal visit record</button>
+</div><button id="demoBtn" aria-expanded="false">▶ Quick tries</button></div>
+<script type="module" src="/shared/demo-nav.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

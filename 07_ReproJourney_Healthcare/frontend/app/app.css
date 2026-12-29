@@ -1,0 +1,54 @@
+/* Additions for the real app (the look itself comes from styles.css, taken from the approved design). */
+.banner-err{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--care);color:var(--care-ink);border:2px solid var(--care-line);border-radius:18px;padding:10px 16px;margin-bottom:14px;font-weight:700}
+.banner-err button{border:0;background:var(--care-ink);color:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700}
+.demo .pop .btn{width:100%;text-align:left}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.panel.watch{background:var(--butter);border-color:transparent}
+.panel.good{background:var(--mint);border-color:transparent}
+.tag.watch{background:var(--butter-ink);color:var(--surface)}
+.msg.bot .col>.bubble ul{margin:6px 0 0;padding-left:20px}
+.hello .ring text{font-family:var(--f-d)}
+.tl li.q::before{background:var(--pri-soft);box-shadow:0 0 0 2px var(--pri)}
+.tl li.h::before{background:var(--pink);box-shadow:0 0 0 2px var(--pink-ink)}
+.vals td button.btn{margin-left:8px}
+input.field{border-radius:16px}
+.working{opacity:.6;pointer-events:none}
+.pending-item{display:grid;gap:4px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--ink)}
+.pending-item:first-child{border-top:0}
+
+/* ---- symptom card: how bad is it ---- */
+.sevpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.sevpick .chip{border:1.5px solid var(--line);cursor:pointer;font-family:inherit;text-transform:capitalize}
+.sevpick .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.wordsbox{width:100%;resize:vertical}
+
+/* ---- My records ---- */
+.v-records{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-content:start}
+.rec-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.rec-add{display:flex;gap:8px;flex-wrap:wrap}
+.rec-tools{display:grid;gap:10px;margin:12px 0}
+.rec-tools .field{width:100%}
+.rec-tools .chips{align-items:center}
+button.chip{border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+button.chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.rec-queue{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px;max-height:62vh;overflow:auto}
+.rec-item{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 14px;display:grid;gap:6px;font:inherit;color:var(--ink);cursor:pointer}
+.rec-item[aria-current="true"]{border-color:var(--pri);background:var(--pri-soft)}
+.rec-item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rec-item .top b{font-weight:800}
+.rec-item.withdrawn{opacity:.65}
+.rec-detail{align-content:start;display:grid;gap:12px}
+.rec-detail input.field,.rec-detail select.field{width:100%}
+.edit-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.edit-grid label{font-weight:700;font-size:14px}
+.edit-grid .u{color:var(--muted);font-size:13px}
+.rec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rec-detail .err{color:var(--care-ink);font-weight:700}
+@media (max-width:860px){.v-records{grid-template-columns:1fr}.rec-queue{max-height:none}.edit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.edit-grid .u{display:none}}
+
+/* ---- "your latest records haven't been checked yet" ---- */
+.stalebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--butter);color:var(--butter-ink);border:1.5px solid color-mix(in srgb,var(--butter-ink) 35%,transparent);border-radius:18px;padding:10px 16px;margin-bottom:14px;font-weight:600}
+.stalebar[hidden]{display:none}
+.stalebar button{border:0;background:var(--butter-ink);color:var(--surface);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
+.cardbtns{display:flex;gap:8px;flex-wrap:wrap}

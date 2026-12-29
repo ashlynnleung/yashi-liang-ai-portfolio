@@ -1,0 +1,5 @@
+{
+  "name": "Agentic Trading Assistant",
+  "description": "An AI-powered trading assistant with multi-agent orchestration for sentiment, technical, risk, and execution analysis.",
+  "requestFramePermissions": []
+}

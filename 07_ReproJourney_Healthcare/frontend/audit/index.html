@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReproJourney Audit Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/audit-app/styles.css">
+<link rel="stylesheet" href="/audit-app/app.css">
+</head>
+<body data-role="auditor">
+<div class="wrap">
+  <section class="top">
+    <div class="logo"><i></i>ReproJourney <span class="eyebrow" style="margin-left:4px">audit console</span></div>
+    <span class="role">ROLE · AUDITOR</span>
+    <span style="font:12px var(--f-mono);color:var(--muted)">Decisions and data-access paths only. No health record content, no patient names.</span>
+    <span class="sp"></span>
+    <button class="tbtn" id="signout" hidden>Sign out</button>
+    <button class="tbtn" id="theme" aria-label="Toggle theme">◐</button>
+  </section>
+
+  <section class="card login" id="login" hidden>
+    <h2>Sign in as auditor</h2>
+    <p class="meta">Enter the auditor access token from the server’s <code>.env</code> (<code>AUDITOR_TOKEN</code>): only the 64 characters after the equals sign. It is kept in this tab only and cleared when you close it. The auditor token is different from the clinician token.</p>
+    <form id="loginForm">
+      <label for="tok" class="eyebrow">Access token</label>
+      <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="64 characters" required>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="tbtn pri" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <div class="banner-err" id="err" hidden></div>
+
+  <div id="main" hidden class="wrap-inner">
+    <section class="kpis" aria-label="Overview">
+      <div class="card kpi"><span class="eyebrow">Events matching the filters</span><b id="kTotal">–</b><span class="pill sky" style="justify-self:start">Governance log · hash-chained</span></div>
+      <div class="card kpi"><span class="eyebrow">Needed a human</span><b id="kEsc" style="color:var(--crit)">–</b><span class="pill crit" style="justify-self:start">human_required = true</span></div>
+      <div class="card kpi"><span class="eyebrow">Consent checks (all time)</span><b id="kCons">–</b><span class="pill" style="justify-self:start" id="kConsSub"></span></div>
+      <div class="card kpi"><span class="eyebrow">Log integrity</span><b id="kChain" style="font-size:20px;padding-top:6px">Not verified</b><span><button class="tbtn pri" id="verify">Verify hash chain</button></span></div>
+    </section>
+
+    <section class="card" aria-label="Filters"><form class="filters" id="f">
+      <label><span class="eyebrow">Request ID</span><input id="fReq" placeholder="req_…" autocomplete="off"></label>
+      <label><span class="eyebrow">Agent</span><select id="fAgent"><option value="">All</option><option>orchestrator</option><option>consultant</option><option>risk</option><option>governance</option><option>health_record</option></select></label>
+      <label><span class="eyebrow">Risk level</span><select id="fLvl"><option value="">All</option><option>HIGH</option><option>MODERATE</option><option>LOW</option><option>UNKNOWN</option></select></label>
+      <label><span class="eyebrow">Action</span><select id="fAct"><option value="">All</option></select></label>
+      <label><span class="eyebrow">Since</span><select id="fSince"><option value="">Any time</option><option value="1">Last hour</option><option value="24">Last 24 hours</option><option value="168">Last 7 days</option></select></label>
+      <label><span class="eyebrow">Needed a human</span><select id="fHum"><option value="">Any</option><option value="true">Yes</option></select></label>
+      <label><span class="eyebrow">Rows</span><select id="fLimit"><option>50</option><option selected>100</option><option>200</option><option>500</option></select></label>
+      <span class="btns"><button class="tbtn pri" type="submit">Apply</button><button class="tbtn" type="reset" id="resetBtn">Reset</button><button class="tbtn" type="button" id="refreshBtn">Refresh</button></span>
+    </form><div class="meta pad" id="humNote" hidden>Charts and counts include every matching event; the table shows only those that needed a human.</div></section>
+
+    <section class="cols" aria-label="Breakdown">
+      <div class="card"><header><h2>By agent</h2><span class="eyebrow">GET /audit/stats</span></header><div class="body" id="cAgent"></div></div>
+      <div class="card"><header><h2>By risk level</h2><span class="eyebrow">GET /audit/stats</span></header><div class="body" id="cLvl"></div></div>
+      <div class="card"><header><h2>By action</h2><span class="eyebrow">GET /audit/stats</span></header><div class="body" id="cAct"></div></div>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-label="Events"><header><h2>Audit events <span class="eyebrow" id="cnt"></span></h2><span class="eyebrow">newest first · GET /audit/events</span></header>
+        <div class="body scrollx"><table><thead><tr><th>Time</th><th>Request</th><th>Agent</th><th>Action</th><th>Decision</th><th>Risk</th><th>Human</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+      <aside class="card" aria-label="Request trace"><header><h2>Request trace</h2><span class="eyebrow">GET /audit/requests/{id}</span></header><div class="body" id="trace"><div class="empty">Select an event to follow its whole request across agents.</div></div></aside>
+    </div>
+
+    <section class="card" aria-label="Consent decisions"><header><h2>Consent decisions</h2><span class="eyebrow">GET /audit/consents</span></header>
+      <div class="body scrollx"><table><thead><tr><th>Time</th><th>Request</th><th>Result</th><th>Decision</th></tr></thead><tbody id="consRows"></tbody></table></div></section>
+
+    <div class="note">🛈 <div>Events follow the standard 10 fields. One request can span the orchestrator, record keeping (database), consultant, risk and governance, so the trace shows every step. The hash chain covers the governance log; record-keeping events are stored in the database. Notifications and doctor hand-offs are <b>simulated</b>; nobody real was contacted. Every read on this page is itself written to the audit log.</div></div>
+  </div>
+</div>
+<script type="module" src="/shared/demo-nav.js"></script>
+<script type="module" src="/audit-app/js/main.js"></script>
+</body>
+</html>

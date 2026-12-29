@@ -1,0 +1,378 @@
+# =============================================================================
+# Agent 4 risk rule table
+# =============================================================================
+# Course-project prototype. Thresholds are taken from public guidelines (common ACOG / IADPSG / WHO cut-offs) and **must be
+# confirmed against the sources or the advisor before being finalized**; this table is not medical advice and not a clinical decision tool.
+#
+# To change the judgment logic, edit this file, not the Python: magic numbers are not allowed in code (Guide §3.9).
+# Every rule has a stable rule_id, which appears verbatim in evidence.rule_id, risk_status.reasons
+# and the decision of the audit event, so **ids are only ever added, never renumbered**.
+# =============================================================================
+
+version: 1
+disclaimer: "Course-project prototype; thresholds need confirmation against the sources / advisor; not medical advice"
+
+# Without these fields a complete judgment is impossible -> needs_info (but an already matched HIGH is not blocked, see aggregation priority 2)
+required_inputs:
+  - pregnancy.gestational_week
+
+# --- Minimum assessable input ------------------------------------------------
+# Prompt §7: avoid false reassurance first; "no reliable evidence" must not be forced to LOW.
+# The rule table asks "what kind of input, checkable by the engine, did the caller actually provide", not "was a threshold hit":
+# a report whose readings are all fields the rule table does not cover still counts as input provided
+# (a real OCR report has dozens of uncovered indicators, and the demo must not be stuck on insufficient information forever).
+# If there is none at all -> append one blocking invalid_input (R-INFO-02),
+# which aggregation priority 5 turns into needs_info + UNKNOWN.
+#
+# Note: gestational_week alone is not "assessable input" -- the gestational week is context for the rules,
+# not a reading, so "week 30 and nothing else provided" must be needs_info, not LOW.
+assessable_input:
+  rule_id: R-INFO-02
+  rationale: "No assessable input was provided, so \"no hit\" cannot rule out risk"
+  fields:
+    - reports.extracted_data # reports with structured readings
+    - symptoms # symptom rows that carry a symptom name
+    - medical_history # at least one history entry
+    - follow_up.overdue_days # For demo data use only (G8 / Q3)
+
+# Plausible range of the gestational week. Outside it -> suspected entry/recognition error; excluded from grading.
+# Lower bound is 0: the data dictionary allows ``gestational_week = 0``.
+gestational_week:
+  plausible_range: [0, 45]
+  rule_id_invalid: R-GA-04
+
+# --- OCR trust (gap G3) ------------------------------------------------------
+# A report whose OCR is not trustworthy must not be used to conclude "no risk".
+# Its readings become blocking invalid_input evidence -> needs_info + UNKNOWN.
+# The readings are still graded, so an already triggered HIGH is never
+# downgraded (the aggregation table checks HIGH before blocking evidence).
+# A report that carries none of these columns counts as trusted, which keeps the
+# plain SharedUserState shape (tests, other agents) working unchanged.
+ocr:
+  rule_id_untrusted: R-OCR-01
+  # An ocr_confidence below this value means "do not trust this extraction".
+  min_confidence: 0.7
+  # ocr_status values from the data dictionary that are not trustworthy.
+  # "completed" and "not_applicable" are trustworthy.
+  untrusted_statuses: [pending, processing, failed, manual_review]
+  # user_confirmation_status values that make the extraction unusable.
+  # "pending" (open question Q1 of the alignment doc) is deliberately absent.
+  untrusted_confirmation_statuses: [rejected]
+  rationale_status: "OCR status is not trustworthy, so this report cannot rule out risk"
+  rationale_confidence: "OCR confidence is below the trusted threshold, so this report cannot rule out risk"
+  rationale_confirmation: "The user rejected this extraction, so this report cannot rule out risk"
+
+# --- Report recency ----------------------------------------------------------
+# Without this, one old severe reading escalates every future assessment forever,
+# even after newer normal readings. When two reports carry the same numeric
+# indicator and both have a parseable ``report_date``, an OLDER reading is
+# "superseded" by the newest trusted reading of that indicator:
+#   * older HIGH     -> kept as a hit at ``superseded_high_level`` (default MODERATE:
+#                       "an abnormality already seen is not forgotten", but it no
+#                       longer triggers escalation / the consent flow by itself);
+#   * older MODERATE -> recorded as no_hit (history only, not used for grading).
+# A report without a parseable date is never superseded and never supersedes.
+# Set ``enabled: false`` (or ``superseded_high_level: HIGH``) to restore the old
+# "every reading counts forever" behaviour.
+report_recency:
+  enabled: true
+  rule_id: R-RP-12
+  superseded_high_level: MODERATE
+  rationale_high: "An earlier reading reached the severe range; a newer reading of the same indicator exists, so recheck is advised"
+  rationale_moderate: "Superseded by a newer reading of the same indicator; kept as history and not used for grading"
+
+# --- Numeric indicator thresholds --------------------------------------------
+# Fields with watched: true are "the indicators this system promises to look at". If they are missing or cannot be judged they trigger
+# needs_info; other numeric fields the rule table does not cover only produce kind=unassessed and do not block the judgment.
+vital_thresholds:
+  systolic_bp:
+    unit: mmHg
+    aliases: [sbp, systolic, systolic blood pressure]
+    watched: true
+    plausible_range: [50, 300]
+    moderate: { gte: 140, rule_id: R-RP-05 }
+    high: { gte: 160, rule_id: R-RP-06 }
+    source: "ACOG: systolic BP >=140 needs attention, >=160 is in the severe range"
+    rationale_moderate: "Systolic blood pressure has reached the range that needs attention"
+    rationale_high: "Systolic blood pressure is in the severe range"
+    template_next_action:
+      - "Contact your obstetrician or go to the hospital soon to have your blood pressure assessed"
+      - "Seek medical care immediately if you develop headache, blurred vision or upper abdominal pain"
+
+  diastolic_bp:
+    unit: mmHg
+    aliases: [dbp, diastolic, diastolic blood pressure]
+    watched: true
+    plausible_range: [30, 200]
+    moderate: { gte: 90, rule_id: R-RP-05 }
+    high: { gte: 110, rule_id: R-RP-06 }
+    source: "ACOG: diastolic BP >=90 needs attention, >=110 is in the severe range"
+    rationale_moderate: "Diastolic blood pressure has reached the range that needs attention"
+    rationale_high: "Diastolic blood pressure is in the severe range"
+    template_next_action:
+      - "Contact your obstetrician or go to the hospital soon to have your blood pressure assessed"
+
+  fasting_glucose:
+    unit: mmol/L # Beware the mg/dL vs mmol/L unit ambiguity: 95 mg/dL would fall outside the plausible range
+    aliases: [fpg, fasting blood glucose]
+    watched: true
+    plausible_range: [1.0, 30.0]
+    moderate: { gte: 5.1, rule_id: R-RP-07 }
+    source: "IADPSG fasting glucose cut-off 5.1 mmol/L"
+    rationale_moderate: "Fasting glucose has reached the gestational diabetes screening cut-off"
+    template_next_action:
+      - "Bring the report to your follow-up visit to confirm whether a further glucose tolerance assessment is needed"
+
+  # --- Added in batch 8 (blood count and fetal heart rate). Same disclaimer as the file: course prototype, the cut-offs below are
+  # the widely used published ones but still NEED CONFIRMATION by the advisor. Not watched: a missing value never blocks a result.
+  # Only the unit-suffixed key the OCR writes is graded (no aliases): a bare `hemoglobin` of unknown unit stays unassessed, never guessed.
+  hemoglobin_g_dl:
+    unit: g/dL
+    watched: false
+    plausible_range: [3.0, 20.0]
+    moderate: { lt: 11.0, rule_id: R-RP-13 }
+    high: { lt: 7.0, rule_id: R-RP-14 }
+    source: "WHO definition of anaemia in pregnancy: hemoglobin < 11.0 g/dL; severe anaemia < 7.0 g/dL"
+    rationale_moderate: "Hemoglobin is below the level used to define anaemia in pregnancy"
+    rationale_high: "Hemoglobin is in the severe anaemia range"
+    template_next_action:
+      - "Bring this blood count to your next antenatal visit so your care team can check for anaemia and decide on iron"
+
+  platelet_count_k_ul:
+    unit: x10^9/L
+    watched: false
+    plausible_range: [5.0, 1500.0]
+    moderate: { lt: 150, rule_id: R-RP-15 }
+    high: { lt: 100, rule_id: R-RP-16 }
+    source: "Common lower limit 150 x10^9/L; ACOG lists a platelet count < 100 x10^9/L as a severe feature in hypertensive disorders of pregnancy"
+    rationale_moderate: "Platelet count is below the usual lower limit"
+    rationale_high: "Platelet count is below 100, a level that needs prompt assessment in pregnancy"
+    template_next_action:
+      - "Contact your obstetrician or go to the hospital soon so your platelet count can be assessed"
+
+  fetal_heart_rate:
+    unit: bpm
+    watched: false
+    plausible_range: [50, 300]
+    moderate: { lt: 110, gt: 160, rule_id: R-RP-17 }
+    source: "Normal fetal heart rate baseline 110-160 bpm (NICE, ACOG)"
+    rationale_moderate: "Fetal heart rate is outside the usual 110-160 bpm range"
+    template_next_action:
+      - "Contact your obstetrician or maternity unit soon to have the baby's heart rate checked"
+
+# Keys inside extracted_data that describe the report, not the patient. They are not indicators:
+# they are not graded and produce no evidence (otherwise a typed date is logged as an invalid reading).
+# Same idea as services/records_service._NON_NUMERIC and schemas/fhir_handoff._SKIP_KEYS.
+report_metadata_keys:
+  - report_date
+  - hospital_name
+
+# Fallback ids for numeric fields
+numeric_fallback:
+  rule_id_unassessed: R-RP-08 # reading present but the rule table has no threshold
+  rule_id_invalid_type: R-RP-09 # wrong type (string / null / NaN / inf / boolean posing as a number)
+  rule_id_out_of_range: R-RP-10 # outside plausible_range, suspected recognition error
+  rule_id_assessed_normal: R-RP-11 # assessed against the threshold table, no threshold reached (kind=no_hit)
+
+# --- Boolean fact markers ----------------------------------------------------
+# A boolean marker only expresses "whether this fact occurred"; upstream must not precompute "is it abnormal" and pass it in
+# (that would hand the judgment to the upstream LLM, see Guide §3.5).
+marker_rules:
+  rule_id_unassessed: R-RP-03
+  rule_id_no_data: R-RP-04 # report exists but has no extracted_data
+  high:
+    rule_id: R-RP-01
+    markers:
+      proteinuria: "Positive urine protein"
+      fetal_heart_abnormal: "Abnormal fetal heart rate monitoring"
+      amniotic_fluid_abnormal: "Abnormal amniotic fluid index"
+  moderate:
+    rule_id: R-RP-02
+    markers:
+      hb_low: "Low hemoglobin"
+      platelet_low: "Low platelet count"
+      tsh_abnormal: "Abnormal thyroid function indicators"
+      gbs_positive: "Positive GBS screening"
+      bmi_high: "High BMI"
+
+# --- Symptoms ----------------------------------------------------------------
+symptom_catalog:
+  severity_values: [mild, moderate, severe, unknown]
+  rule_id_unknown_symptom: R-SY-03 # symptom name not in the rule table -> unassessed
+  rule_id_invalid_symptom: R-SY-04 # invalid structure/severity -> invalid_input
+  # An unrecognised symptom name whose severity is in this list is blocking
+  # (needs_info), never silently LOW. Only ``mild`` unrecognised symptoms stay
+  # non-blocking (unassessed). A missing severity counts as ``unknown``.
+  unknown_symptom_blocking_severities: [moderate, severe, unknown]
+  # A symptom the upstream marked as a red flag but the rule table has no rule
+  # for (gap G4). Default of open question Q2: escalate instead of staying
+  # silent, because at this stage a false alarm is safer than a miss. Repeated
+  # alerts for the same user are de-duplicated by
+  # ``risk_status.level_change_direction`` ("unchanged" on a second HIGH).
+  red_flag_rule_id: R-SY-05
+  red_flag_level: HIGH
+  red_flag_rationale: "Upstream flagged this symptom as a red flag"
+  # Definition of "persistent": the same symptom occurs at least this many times within the window
+  persistence:
+    min_occurrences: 2
+    within_hours: 24
+  known:
+    abdominal_pain: { aliases: [abdominal pain, abdominal heaviness, lower abdominal pain, pain in my lower abdomen, pain in my abdomen, pain in my belly, pain in my stomach, pain in my tummy, lower abdomen pain, stomach pain, belly pain, tummy pain, abdominal cramps, abdominal cramping, cramping, cramps, cramp, 腹痛, 下腹痛, 肚子痛, 腹部坠胀] }
+    vaginal_bleeding: { aliases: [vaginal bleeding, bloody show, bleeding, spotting, 阴道出血, 见红, 流血, 出血] }
+    rupture_of_membranes: { aliases: [water breaking, water broke, waters broke, my water broke, leaking fluid, fluid leaking, premature rupture of membranes, 破水, 胎膜早破] }
+    regular_contractions: { aliases: [regular uterine contractions, regular contractions, contractions, 规律宫缩, 宫缩] }
+    severe_headache: { aliases: [severe headache, headache, 剧烈头痛, 严重头痛, 头痛] }
+    blurred_vision: { aliases: [blurred vision, blurry vision, double vision, seeing spots, visual disturbance, 视物模糊, 视力模糊, 眼花] }
+    dizziness: { aliases: [dizziness with fainting, dizziness, dizzy, lightheaded, light-headed, fainting, faint, passed out, 头晕, 晕厥, 昏厥] }
+    reduced_fetal_movement: { aliases: [reduced fetal movement, decreased fetal movement, abnormal fetal movement, baby is moving much less, baby moving much less, baby is moving less, baby moving less, moving much less than usual, moving less than usual, fewer movements, baby has not moved, baby is not moving, baby not moving, 胎动减少, 胎动异常] }
+    mild_edema: { aliases: [mild edema, edema, swelling, swollen, puffy, 轻度水肿, 水肿, 浮肿] }
+    mild_nausea: { aliases: [mild nausea, nausea, nauseous, vomiting, vomit, throwing up, morning sickness, 恶心, 呕吐] }
+    back_ache: { aliases: [mild backache, backache, back pain, 腰酸, 腰痛, 背痛] }
+    braxton_hicks: { aliases: [false contractions, 假性宫缩] }
+
+symptom_rules:
+  # Combination rule: persistent abdominal pain with vaginal bleeding in late pregnancy
+  - id: R-SYM-01
+    level: HIGH
+    applies_if: { gestational_week_min: 28 }
+    all_of:
+      - { symptom: abdominal_pain, persistent: true }
+      - { symptom: vaginal_bleeding }
+    rationale: "Persistent abdominal pain with vaginal bleeding in late pregnancy"
+    template_next_action:
+      - "Contact your obstetrician or go to the hospital emergency department immediately"
+      - "Note the amount of bleeding and how the abdominal pain changes, and tell the doctor when you go"
+
+  # Single high-risk symptoms
+  - id: R-SY-01
+    level: HIGH
+    any_of:
+      - { symptom: vaginal_bleeding }
+      - { symptom: rupture_of_membranes }
+      - { symptom: severe_headache }
+      - { symptom: blurred_vision }
+      - { symptom: reduced_fetal_movement }
+    rationale: "A high-risk symptom that needs prompt assessment is present"
+    template_next_action:
+      - "Contact your obstetrician or go to the hospital for assessment soon"
+
+  # Preterm signs: <37 weeks + regular contractions / abdominal pain
+  - id: R-GA-02
+    level: MODERATE
+    applies_if: { gestational_week_max: 36 }
+    any_of:
+      - { symptom: regular_contractions }
+      - { symptom: abdominal_pain }
+    rationale: "Preterm-related signs before 37 weeks of pregnancy"
+    template_next_action:
+      - "Contact the obstetric clinic to assess whether there is a risk of preterm birth"
+
+  # Symptoms to watch
+  - id: R-SY-02
+    level: MODERATE
+    any_of:
+      - { symptom: abdominal_pain }
+      - { symptom: dizziness }
+      - { symptom: regular_contractions }
+    rationale: "A symptom that needs assessment is present"
+    template_next_action:
+      - "Note how the symptoms change; seek care promptly if they get worse"
+
+# --- Gestational week itself -------------------------------------------------
+gestational_rules:
+  - id: R-GA-01
+    level: HIGH
+    applies_if: { gestational_week_min: 42.1 }
+    rationale: "Post-term pregnancy: gestational week exceeds 42"
+    template_next_action:
+      - "Contact the obstetric clinic soon to arrange an assessment"
+
+# --- Medical history ---------------------------------------------------------
+history_rules:
+  rule_id: R-HX-01
+  rule_id_unassessed: R-HX-02 # history not in the rule table / history not provided
+  level: MODERATE
+  items:
+    preeclampsia: "History of preeclampsia"
+    uterine scar: "Uterine scar"
+    previous preterm birth: "History of preterm birth"
+    gestational diabetes: "History of gestational diabetes"
+  template_next_action:
+    - "Tell your doctor about your history at follow-up and step up monitoring as advised"
+
+# --- Follow-up ---------------------------------------------------------------
+# For demo data use only: the database schema has no follow-up source, so this
+# rule cannot fire on real data yet (alignment doc gap G8 / question Q3).
+follow_up_rules:
+  rule_id: R-FU-01
+  level: MODERATE
+  overdue_days_gte: 14
+  rationale: "Prenatal follow-up overdue"
+  template_next_action:
+    - "Book a prenatal check-up soon to catch up on the overdue follow-up"
+
+# --- risk_status columns filled by Agent 4 -----------------------------------
+# Field names and enums follow the data dictionary (risk_status, 45 columns).
+# Agent 4 never claims that an escalation already happened
+# (escalation_status='escalated' belongs to Agent 5 / the orchestrator); it only
+# states whether escalation is required.
+output:
+  risk_category: obstetric
+  risk_category_by_rule: {} # optional rule_id -> risk_category overrides
+  urgency_by_level:
+    HIGH: urgent
+    MODERATE: soon
+    LOW: routine
+    UNKNOWN: routine
+  escalation_status_when_required: pending
+  escalation_status_when_not_required: not_required
+  human_review_status_when_required: pending
+  human_review_status_when_not_required: not_required
+  assessed_by: agent_4
+  agent_version: "v1.0"
+  data_source: system
+  schema_version: "v1.0"
+
+# --- Fixed template text -----------------------------------------------------
+# When the explanation layer has no LLM, the LLM times out/errors, or its output fails the post-check, **the text here is always used**.
+# This guarantees that Agent 4 runs and is tested completely with the LLM disconnected (Guide §3.9).
+templates:
+  info_missing_rule_id: R-INFO-01
+  disclaimer_suffix: "This is not a diagnosis; it is only a rule-based notice."
+  summary:
+    HIGH: "This assessment matched a high-risk rule; contact your obstetrician or go to the hospital for assessment soon."
+    MODERATE: "This assessment matched a rule that needs attention; follow up or revisit as advised."
+    LOW: "The information provided did not match any risk rule; nothing needing immediate action has been found for now."
+    UNKNOWN: "There is insufficient information to give a definite risk judgment."
+  next_action:
+    HIGH:
+      - "Contact your obstetrician or go to the hospital for assessment soon"
+    MODERATE:
+      - "Book a follow-up as advised and keep recording how your symptoms change"
+    LOW:
+      - "Keep to the routine prenatal check-up schedule and record any new symptoms promptly"
+    UNKNOWN:
+      - "Provide the missing information and reassess"
+  unassessed_notice: "The following indicators are not assessed by this system; rely on your doctor's interpretation: {fields}"
+
+# --- Explanation post-check --------------------------------------------------
+explanation_guard:
+  max_chars: 600
+  # Any of these phrasings makes the LLM text be discarded and replaced by the template (Agent 4 never diagnoses)
+  forbidden_phrases:
+    - confirmed diagnosis
+    - diagnosed as
+    - you have developed
+    - you are suffering from
+    - no need to see a doctor
+    - no need for medical attention
+    - no need to seek medical care
+    - no need to go to the hospital
+    - recommend taking
+    - please take
+    - prescribe
+  # LLM text that states a level contradicting decision.risk_level is discarded as well
+  level_words:
+    HIGH: [high risk, high-risk, high level of risk]
+    MODERATE: [moderate risk, moderate-risk, medium risk]
+    LOW: [low risk, low-risk, no risk]

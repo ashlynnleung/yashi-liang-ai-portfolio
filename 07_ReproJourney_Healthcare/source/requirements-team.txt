@@ -1,0 +1,25 @@
+# ReproJourney: packages the team build needs, with the exact versions it was tested with (Python 3.11).
+# Install with:  pip install -r requirements-team.txt
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+PyYAML==6.0.3
+psycopg[binary]==3.3.6
+psycopg-pool==3.3.3
+pgvector==0.5.0
+SQLAlchemy==2.1.1
+openai==3.22.1
+httpx==0.28.1
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.30.0
+opencv-python==5.0.0.93
+numpy==2.4.6
+pdfplumber==0.11.10
+PyMuPDF==1.28.2
+Pillow==12.3.0
+fastapi==0.142.2
+starlette==1.7.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pytest==9.1.1
+pytest-asyncio==1.4.0

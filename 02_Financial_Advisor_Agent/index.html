@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AI Trading Assistant | Agentic Investment Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Dark theme with stock market colors (green/red) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: #0A0E17;
+            min-height: 100vh;
+            padding: 24px 20px;
+            color: #E5E9F0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, #00D4AA 0%, #00A86B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(0, 212, 170, 0.15);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 100px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            color: #00D4AA;
+            margin-top: 8px;
+        }
+
+        .header p {
+            color: #8F9BB3;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        /* Input Panel */
+        .input-panel {
+            background: #131A26;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 1px solid #1F2A3A;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8F9BB3;
+        }
+
+        .input-field input, 
+        .input-field select {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0A0E17;
+            border: 1px solid #2A3A4A;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #E5E9F0;
+            transition: all 0.2s ease;
+        }
+
+        .input-field input:focus, 
+        .input-field select:focus {
+            outline: none;
+            border-color: #00D4AA;
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.2);
+        }
+
+        /* Analyze Button */
+        .analyze-btn {
+            background: linear-gradient(135deg, #00D4AA 0%, #00A86B 100%);
+            color: #0A0E17;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 212, 170, 0.35);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 48px;
+            background: #131A26;
+            border-radius: 20px;
+            border: 1px solid #1F2A3A;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #1F2A3A;
+            border-top: 3px solid #00D4AA;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Results Grid */
+        .results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: #131A26;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #1F2A3A;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #2A3A4A;
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #1F2A3A;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .card-content {
+            color: #B8C5D6;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .card-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Score Badges */
+        .score-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .score-high {
+            background: rgba(220, 53, 69, 0.2);
+            color: #FF6B6B;
+            border: 1px solid rgba(220, 53, 69, 0.4);
+        }
+
+        .score-medium {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FFD93D;
+            border: 1px solid rgba(255, 193, 7, 0.4);
+        }
+
+        .score-low {
+            background: rgba(0, 212, 170, 0.2);
+            color: #00D4AA;
+            border: 1px solid rgba(0, 212, 170, 0.4);
+        }
+
+        /* Signal Styling (Buy/Hold/Sell) */
+        .signal-buy {
+            color: #00D4AA;
+            font-weight: 700;
+        }
+
+        .signal-sell {
+            color: #FF6B6B;
+            font-weight: 700;
+        }
+
+        .signal-hold {
+            color: #FFD93D;
+            font-weight: 700;
+        }
+
+        /* Full width report card */
+        .report-card {
+            grid-column: span 2;
+        }
+
+        .report-content {
+            background: #0A0E17;
+            border-radius: 14px;
+            padding: 16px;
+            font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid #1F2A3A;
+            color: #B8C5D6;
+        }
+
+        /* Trade Result Card */
+        .trade-card {
+            grid-column: span 2;
+            background: #131A26;
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 4px solid;
+        }
+
+        .trade-success {
+            border-left-color: #00D4AA;
+            background: rgba(0, 212, 170, 0.05);
+        }
+
+        .trade-failed {
+            border-left-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .trade-simulated {
+            border-left-color: #FFD93D;
+            background: rgba(255, 217, 61, 0.05);
+        }
+
+        .trade-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #1F2A3A;
+        }
+
+        .trade-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .trade-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .trade-badge-buy {
+            background: rgba(0, 212, 170, 0.2);
+            color: #00D4AA;
+        }
+
+        .trade-badge-sell {
+            background: rgba(255, 107, 107, 0.2);
+            color: #FF6B6B;
+        }
+
+        .trade-badge-hold {
+            background: rgba(255, 217, 61, 0.2);
+            color: #FFD93D;
+        }
+
+        .trade-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .trade-detail-item {
+            font-size: 0.85rem;
+        }
+
+        .trade-detail-label {
+            color: #8F9BB3;
+            margin-right: 8px;
+        }
+
+        .trade-detail-value {
+            color: #E5E9F0;
+            font-weight: 600;
+        }
+
+        .trade-message {
+            margin-top: 12px;
+            padding: 10px;
+            background: #0A0E17;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #B8C5D6;
+        }
+
+        .error {
+            background: rgba(220, 53, 69, 0.15);
+            color: #FF6B6B;
+            border: 1px solid rgba(220, 53, 69, 0.4);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: #E5E9F0;
+        }
+
+        hr {
+            border-color: #1F2A3A;
+            margin: 12px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .results {
+                grid-template-columns: 1fr;
+            }
+            .report-card, .trade-card {
+                grid-column: span 1;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 AI Trading Assistant</h1>
+            <div class="badge">Agentic Multi-Agent Architecture</div>
+            <p>Sentiment → Technical → Risk → Decision → Auto-Trade</p>
+        </div>
+
+        <!-- Input panel: User controls -->
+        <div class="input-panel">
+            <div class="input-group">
+                <div class="input-field">
+                    <label>📈 Ticker Symbol</label>
+                    <input type="text" id="ticker" placeholder="e.g., AAPL, TSLA, 09988, 03931" value="09988">
+                </div>
+                <div class="input-field">
+                    <label>⚖️ Risk Profile</label>
+                    <select id="riskTolerance">
+                        <option value="conservative">Conservative</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="aggressive" selected>Aggressive</option>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label>💰 Portfolio Value (USD)</label>
+                    <input type="number" id="portfolioValue" placeholder="Amount" value="100000">
+                </div>
+                <button class="analyze-btn" id="analyzeBtn">🚀 Analyze Now</button>
+            </div>
+        </div>
+
+        <!-- Loading indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Agents are analyzing the market...</p>
+            <p style="font-size: 0.75rem; color: #8F9BB3;">Sentiment → Technical → Risk → Decision</p>
+        </div>
+
+        <!-- Results container -->
+        <div id="results" class="results" style="display: none;"></div>
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <script>
+        // DOM elements
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loadingDiv = document.getElementById('loading');
+        const resultsDiv = document.getElementById('results');
+        const errorDiv = document.getElementById('error');
+
+        // Helper: show error message
+        function showError(message) {
+            errorDiv.innerHTML = `⚠️ ${message}`;
+            errorDiv.style.display = 'block';
+            resultsDiv.style.display = 'none';
+        }
+
+        // Helper: map technical signal to display text & class
+        function getTechSignalInfo(signal) {
+            if (signal === 'strong_buy' || signal === 'buy') {
+                return { text: signal === 'strong_buy' ? 'STRONG BUY' : 'BUY', class: 'signal-buy' };
+            } else if (signal === 'strong_sell' || signal === 'sell') {
+                return { text: signal === 'strong_sell' ? 'STRONG SELL' : 'SELL', class: 'signal-sell' };
+            }
+            return { text: 'HOLD', class: 'signal-hold' };
+        }
+
+        // Helper: map final decision to display text & class
+        function getDecisionInfo(decision) {
+            if (decision === 'strong_buy' || decision === 'buy') {
+                return { text: decision === 'strong_buy' ? 'STRONG BUY' : 'BUY', class: 'signal-buy' };
+            } else if (decision === 'strong_sell' || decision === 'sell') {
+                return { text: decision === 'strong_sell' ? 'STRONG SELL' : 'SELL', class: 'signal-sell' };
+            }
+            return { text: 'HOLD', class: 'signal-hold' };
+        }
+
+        // Helper: get risk badge class based on score
+        function getRiskClass(score) {
+            if (score >= 60) return 'score-high';
+            if (score >= 30) return 'score-medium';
+            return 'score-low';
+        }
+
+        // Helper: get sentiment badge class
+        function getSentimentClass(sentiment) {
+            if (sentiment === 'bullish') return 'score-low';
+            if (sentiment === 'bearish') return 'score-high';
+            return 'score-medium';
+        }
+
+        // Helper: escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Render trade execution result card
+        function renderTradeResult(trade) {
+            if (!trade) return '';
+            
+            const executed = trade.executed;
+            const action = trade.action;
+            const quantity = trade.quantity;
+            const price = trade.price;
+            const totalValue = trade.total_value;
+            const message = trade.message;
+            const llmReasoning = trade.llm_reasoning;
+            const moomoo = trade.moomoo;
+            const moomooSuccess = moomoo?.success || false;
+            const hasMoomooError = message.includes('Failed') || (moomoo && !moomoo.success);
+            
+            // Determine status
+            let statusClass = '';
+            let statusIcon = '';
+            let statusText = '';
+            
+            if (moomooSuccess) {
+                // trade success
+                statusClass = 'trade-success';
+                statusIcon = '✅';
+                statusText = '✅ Real Trade Executed Successfully';
+            } else if (hasMoomooError) {
+                // trade fail
+                statusClass = 'trade-failed';
+                statusIcon = '❌';
+                statusText = '❌ Real Trade Failed';
+            } else if (executed === true) {
+                // mock trade sucess
+                statusClass = 'trade-simulated';
+                statusIcon = '📝';
+                statusText = '📝 Simulation Mode (Simulated Only)';
+            } else {
+                // all fail
+                statusClass = 'trade-failed';
+                statusIcon = '❌';
+                statusText = '❌ Trade Execution Failed';
+            }
+            
+            // Action badge
+            let actionBadge = '';
+            if (action === 'buy') {
+                actionBadge = '<span class="trade-badge trade-badge-buy">BUY</span>';
+            } else if (action === 'sell') {
+                actionBadge = '<span class="trade-badge trade-badge-sell">SELL</span>';
+            } else if (action === 'hold' || action === 'skip') {
+                actionBadge = '<span class="trade-badge trade-badge-hold">HOLD / SKIP</span>';
+            }
+            
+            // Trade details
+            let detailsHtml = '';
+            if (action === 'buy' || action === 'sell') {
+                detailsHtml = `
+                    <div class="trade-details">
+                        <div class="trade-detail-item">
+                            <span class="trade-detail-label">📊 Action:</span>
+                            <span class="trade-detail-value">${action.toUpperCase()}</span>
+                        </div>
+                        <div class="trade-detail-item">
+                            <span class="trade-detail-label">📈 Quantity:</span>
+                            <span class="trade-detail-value">${quantity || 0} shares</span>
+                        </div>
+                        <div class="trade-detail-item">
+                            <span class="trade-detail-label">💰 Price:</span>
+                            <span class="trade-detail-value">$${price?.toFixed(2) || 'N/A'}</span>
+                        </div>
+                        <div class="trade-detail-item">
+                            <span class="trade-detail-label">💵 Total Value:</span>
+                            <span class="trade-detail-value">$${totalValue?.toFixed(2) || 'N/A'}</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Error message
+            let errorMessage = '';
+            if (moomoo && !moomoo.success && moomoo.error) {
+                errorMessage = moomoo.error;
+            } else if (message && message.includes('Failed')) {
+                const match = message.match(/Failed:?\s*(.+)$/);
+                errorMessage = match ? match[1] : message;
+            }
+            
+            let errorHtml = '';
+            if (errorMessage) {
+                errorHtml = `
+                    <div style="margin-top: 10px; color: #FF6B6B; font-size: 0.8rem;">
+                        ⚠️ Error: ${escapeHtml(errorMessage)}
+                    </div>
+                `;
+            }
+            
+            // AI reasoning
+            let reasoningHtml = '';
+            if (llmReasoning) {
+                reasoningHtml = `
+                    <div class="trade-message">
+                        <strong>🧠 AI Reasoning:</strong><br>
+                        ${escapeHtml(llmReasoning)}
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="trade-card ${statusClass}">
+                    <div class="trade-header">
+                        <div class="trade-title">
+                            ${statusIcon} ${statusText}
+                        </div>
+                        ${actionBadge}
+                    </div>
+                    <div class="trade-message" style="margin-top: 0; margin-bottom: 10px;">
+                        ${escapeHtml(message || 'No trade message')}
+                    </div>
+                    ${detailsHtml}
+                    ${errorHtml}
+                    ${reasoningHtml}
+                </div>
+            `;
+        }
+
+        // Main analysis trigger
+        analyzeBtn.addEventListener('click', async () => {
+            const ticker = document.getElementById('ticker').value.trim().toUpperCase();
+            const riskTolerance = document.getElementById('riskTolerance').value;
+            const portfolioValue = parseFloat(document.getElementById('portfolioValue').value);
+
+            if (!ticker) {
+                showError('Please enter a valid ticker symbol (e.g., AAPL, TSLA, 09988).');
+                return;
+            }
+
+            // UI state: loading
+            analyzeBtn.disabled = true;
+            loadingDiv.style.display = 'block';
+            resultsDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ticker: ticker,
+                        risk_tolerance: riskTolerance,
+                        portfolio_value: portfolioValue
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+
+                displayResults(data);
+            } catch (err) {
+                showError('Network error: ' + err.message);
+            } finally {
+                analyzeBtn.disabled = false;
+                loadingDiv.style.display = 'none';
+            }
+        });
+
+        // Render analysis results
+        function displayResults(responseData) {
+            // 后端返回的数据在 responseData.data 中
+            const data = responseData.data || responseData;
+            
+            // 调试：打印到控制台
+            console.log('Displaying results - trade_execution:', data.trade_execution);
+
+            // Sentiment section
+            const sentimentClass = getSentimentClass(data.sentiment.overall);
+            const sentimentScore = data.sentiment.score || 0;
+            const sentimentDirection = data.sentiment.overall === 'bullish' ? 'Bullish 📈' : 
+                                       (data.sentiment.overall === 'bearish' ? 'Bearish 📉' : 'Neutral 📊');
+
+            // Technical section
+            const techSignal = getTechSignalInfo(data.technical.signal);
+            const trendIcon = data.technical.trend === 'bullish' ? '↑ Upward' : 
+                              (data.technical.trend === 'bearish' ? '↓ Downward' : '→ Sideways');
+
+            // Risk section
+            const riskClass = getRiskClass(data.risk.score);
+            const riskLevelText = data.risk.level === 'low' ? 'Low Risk 🟢' : 
+                                  (data.risk.level === 'medium' ? 'Medium Risk 🟡' : 'High Risk 🔴');
+
+            // Decision section
+            const decisionInfo = getDecisionInfo(data.decision.decision);
+
+            // Trade result HTML
+            const tradeHtml = renderTradeResult(data.trade_execution);
+
+
+            // Build the complete results
+            const html = `
+                <!-- Sentiment Analysis Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(0, 212, 170, 0.15);">😊</div>
+                        <div class="card-title">Sentiment Analysis</div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Sentiment Score:</strong> <span class="score-badge ${sentimentClass}">${sentimentScore}</span></p>
+                        <p><strong>Market Mood:</strong> ${sentimentDirection}</p>
+                        <p><strong>Summary:</strong> ${data.sentiment.summary || 'Neutral sentiment detected.'}</p>
+                    </div>
+                </div>
+
+                <!-- Technical Analysis Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(255, 107, 107, 0.15);">📊</div>
+                        <div class="card-title">Technical Analysis</div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Price:</strong> <span class="metric-value">$${data.technical.price}</span></p>
+                        <p><strong>RSI (14):</strong> ${data.technical.rsi}</p>
+                        <p><strong>Signal:</strong> <span class="${techSignal.class}">${techSignal.text}</span></p>
+                        <p><strong>Trend:</strong> ${trendIcon}</p>
+                        <p><strong>Summary:</strong> ${data.technical.summary || 'Technical indicators mixed.'}</p>
+                    </div>
+                </div>
+
+                <!-- Risk Analysis Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(255, 107, 107, 0.15);">⚠️</div>
+                        <div class="card-title">Risk Assessment</div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Risk Score:</strong> <span class="score-badge ${riskClass}">${data.risk.score}</span></p>
+                        <p><strong>Risk Level:</strong> ${riskLevelText}</p>
+                        <p><strong>Max Drawdown:</strong> ${Math.abs(data.risk.max_drawdown)}%</p>
+                        <p><strong>Suggested Position:</strong> ${data.risk.suggested_position}% of portfolio</p>
+                        <p><strong>Summary:</strong> ${data.risk.summary || 'Risk profile within normal range.'}</p>
+                    </div>
+                </div>
+
+                <!-- Decision Agent Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(0, 212, 170, 0.15);">🎯</div>
+                        <div class="card-title">AI Decision</div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Final Call:</strong> <span class="${decisionInfo.class}" style="font-size: 1.2rem;">${decisionInfo.text}</span></p>
+                        <p><strong>Confidence:</strong> ${data.decision.confidence}%</p>
+                        <p><strong>Action Plan:</strong> ${data.decision.action || 'Monitor market conditions'}</p>
+                        <p><strong>Recommendation:</strong> ${data.decision.recommendation || 'No clear signal at this time.'}</p>
+                    </div>
+                </div>
+
+                <!-- Full Report Card -->
+                <div class="card report-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(0, 212, 170, 0.1);">📋</div>
+                        <div class="card-title">Executive Summary Report</div>
+                    </div>
+                    <div class="report-content">${(data.report || '').replace(/\n/g, '<br>')}</div>
+                </div>
+
+                ${tradeHtml}
+            `;
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.style.display = 'grid';
+        }
+    </script>
+</body>
+</html>

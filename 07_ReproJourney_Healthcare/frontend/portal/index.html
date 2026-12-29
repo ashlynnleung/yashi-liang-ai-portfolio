@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to ReproJourney</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/styles.css">
+<link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body data-role="portal">
+<div class="app">
+  <header>
+    <div class="brand" id="brand"></div>
+    <span class="sp"></span>
+    <button class="icon" id="theme" aria-label="Switch light or dark">◐</button>
+  </header>
+  <main class="portal">
+    <section class="card hero">
+      <div id="pipBig"></div>
+      <div class="txt">
+        <h1>Welcome to ReproJourney</h1>
+        <p>A calm companion for your pregnancy: keep your reports in one place, ask questions, and share a short summary with a doctor only when you choose to.</p>
+      </div>
+    </section>
+
+    <section class="card pad entry" id="again" hidden>
+      <h2>Welcome back</h2>
+      <p class="meta" id="againTxt"></p>
+      <div class="actions"><a class="btn pri" href="/app/" id="againGo">Continue</a><button class="btn" id="againOut">Not me, log out</button></div>
+    </section>
+
+    <!-- ONE entrance: log in; new users go on to "create a profile" (where they also choose a password) -->
+    <section class="card pad entry" id="viewIn">
+      <h2>Log in</h2>
+      <form id="fIn" class="form" autocomplete="on" novalidate>
+        <label>Email<input class="field" name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input class="field" name="password" type="password" autocomplete="current-password" required></label>
+        <div class="err" id="errIn" role="alert"></div>
+        <button class="btn pri big" id="goIn" type="submit">Log in</button>
+      </form>
+      <div class="or"><span>New here?</span></div>
+      <button class="btn big" id="toNew" type="button">Sign up and create a new profile</button>
+      <div class="meta">Forgot your password? This prototype cannot reset it by email yet: create a new profile instead.</div>
+    </section>
+
+    <section class="card pad entry" id="viewNew" hidden>
+      <div class="rowtop"><h2>Create your profile</h2><button class="btn sm" id="toIn" type="button">← Back to log in</button></div>
+      <form id="fNew" class="form" autocomplete="on" novalidate>
+        <fieldset>
+          <legend>Your account</legend>
+          <div class="grid2">
+            <label>Email<input class="field" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Set a password<input class="field" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>About you</legend>
+          <label>What should Pip call you?<input class="field" name="display_name" required maxlength="60" autocomplete="given-name"></label>
+          <div class="grid3">
+            <label>Age<input class="field" name="age" type="number" inputmode="numeric" min="12" max="60" required></label>
+            <label>Height (cm)<input class="field" name="height_cm" type="number" inputmode="decimal" min="100" max="220" required></label>
+            <label>Weight (kg)<input class="field" name="weight_kg" type="number" inputmode="decimal" min="30" max="250" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Your pregnancy</legend>
+          <div class="grid2">
+            <label>Weeks pregnant<input class="field" name="gestational_week" type="number" inputmode="numeric" min="4" max="42"></label>
+            <label>or expected due date<input class="field" name="due_date" type="date"></label>
+          </div>
+          <div class="meta">Fill in either one. If you fill in both, the due date is used.</div>
+          <div class="grid2">
+            <label>Pregnancies so far<input class="field" name="gravida" type="number" inputmode="numeric" min="1" max="20" placeholder="optional"></label>
+            <label>Births so far<input class="field" name="para" type="number" inputmode="numeric" min="0" max="20" placeholder="optional"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Allergies <span class="meta">(optional, up to 5)</span></legend>
+          <div id="allergies"></div>
+          <button type="button" class="btn sm" id="addAllergy">+ Add an allergy</button>
+        </fieldset>
+        <fieldset>
+          <legend>Sharing with a doctor</legend>
+          <label class="check"><input type="checkbox" name="share"> I am happy for Pip to offer to send a short summary to a doctor when my check suggests it. Nothing is ever sent without my tap, and I can change this any time in My profile.</label>
+        </fieldset>
+        <div class="err" id="errNew" role="alert"></div>
+        <button class="btn pri big" id="goNew" type="submit">Create my profile</button>
+      </form>
+    </section>
+
+    <!-- quick access only -->
+    <section class="card pad entry demobox" id="samples" hidden>
+      <h2>Demo login</h2>
+      <p class="meta">Quick access is on (this computer only). One tap fills in the default login below and signs you in as a random, complete sample patient.</p>
+      <table class="vals kv"><tr><td>Email</td><td id="demoEmail">a new sample address is made each time</td></tr><tr><td>Password</td><td id="demoPw">Demo-Pass-2026</td></tr></table>
+      <button class="btn pri big" id="sampleGo" type="button">Use a sample profile</button>
+      <div class="err" id="errSample" role="alert"></div>
+    </section>
+    <p class="meta tip">ReproJourney is a prototype for learning and does not give medical advice. If you feel unwell or worried, contact your doctor or local emergency services.</p>
+  </main>
+</div>
+<script type="module" src="/portal/js/main.js"></script>
+</body>
+</html>

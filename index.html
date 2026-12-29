@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashi Liang — Design, Development &amp; AI Delivery Portfolio</title>
+<style>
+  :root { --ink:#16232b; --muted:#5d6b73; --accent:#2f7d69; --bg:#f6f8f7; --line:#dfe6e3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.6; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:44px 6vw 36px; position:relative; }
+  .lang { position:absolute; top:22px; right:6vw; font-size:13px; }
+  .lang a { color:var(--accent); text-decoration:none; font-weight:600; border:1px solid #cbe5dd;
+            border-radius:999px; padding:4px 12px; background:#eaf4f1; }
+  .kicker { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(28px,4vw,44px); margin:8px 0 6px; letter-spacing:-.5px; }
+  .sub { color:var(--muted); font-size:15px; max-width:760px; }
+  .tags { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { background:#eaf4f1; color:var(--accent); border:1px solid #cbe5dd; border-radius:999px;
+         padding:4px 12px; font-size:12px; font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:36px 24px 80px; }
+  .project { background:#fff; border:1px solid var(--line); border-radius:12px;
+             margin-bottom:34px; overflow:hidden; box-shadow:0 2px 10px rgba(20,40,35,.04); }
+  .phead { padding:24px 28px 18px; border-bottom:1px solid var(--line); display:flex;
+           flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .phead h2 { margin:0 0 4px; font-family:Georgia,serif; font-size:23px; }
+  .phead .meta { font-size:13px; color:var(--muted); }
+  .pbody { padding:22px 28px 28px; }
+  .desc { margin:0 0 18px; font-size:14px; color:#33454e; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  figure { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fafbfb; }
+  figure.wide { grid-column:1 / -1; }
+  figure.wide img { max-width:920px; margin:0 auto; }
+  figure img { width:100%; height:auto; display:block; cursor:zoom-in; }
+  figcaption { padding:8px 12px; font-size:12px; color:var(--muted); background:#fff; border-top:1px solid var(--line); }
+  .links { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  a.btn { display:inline-block; padding:7px 14px; border-radius:6px; font-size:13px; font-weight:600;
+          text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; }
+  a.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  a.btn:hover { opacity:.85; }
+  .files { margin-top:14px; font-size:12px; color:var(--muted); }
+  code { background:#eef2f1; padding:1px 5px; border-radius:4px; font-size:11px; }
+  footer { text-align:center; padding:30px 20px 50px; color:var(--muted); font-size:12px; }
+  #lb { position:fixed; inset:0; background:rgba(10,18,22,.92); display:none; z-index:99;
+        align-items:center; justify-content:center; padding:30px; cursor:zoom-out; }
+  #lb img { max-width:96vw; max-height:92vh; object-fit:contain; box-shadow:0 8px 40px rgba(0,0,0,.5); }
+  #lb .close { position:fixed; top:18px; right:24px; color:#fff; font-size:30px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="lang"><a href="index_zh.html">中文</a></div>
+  <div class="kicker">Portfolio · 2026</div>
+  <h1>Yashi Liang — Design, Development &amp; AI Delivery</h1>
+  <div class="sub">Full-page interface captures, interactive demos and source materials from real full-stack, frontend and AI-agent builds. Click any screenshot to view the complete page at full resolution.</div>
+  <div class="tags">
+    <span class="tag">Full-Stack Web App</span><span class="tag">React · TypeScript · Vite</span>
+    <span class="tag">Multi-Agent AI</span><span class="tag">RAG &amp; LLM Evaluation</span>
+    <span class="tag">Data Visualisation</span><span class="tag">Flask · Python · Postgres</span>
+  <span class="tag">Agentic Healthcare AI</span><span class="tag">TinyML</span><span class="tag">Pre-2025 Archive</span></div>
+</header>
+<main>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>01 · DTW Phase 1 Web Workbench</h2>
+    <div class="meta">Full-stack quantitative research console · HTML/CSS Canvas + Flask REST API + Docker Postgres + 12 Python modules</div>
+  </div><span class="tag">Full-Stack</span></div>
+  <div class="pbody">
+    <p class="desc">A dark-theme 4-tab analytical workbench: industry data ingestion, DTW template backtesting, volatility-proxy diagnostics and run history. All four tabs below are complete full-page captures built from the project's actual validation reports.</p>
+    <div class="shots">
+      <figure><a href="01_DTW_Web_App/full_tab_data.png"><img src="01_DTW_Web_App/full_tab_data.png" alt="Data tab"></a><figcaption>Data tab — status cards, 10-industry table, normalized price chart</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_run.png"><img src="01_DTW_Web_App/full_tab_run.png" alt="Backtest tab"></a><figcaption>Backtest tab — 6 metric cards, acceptance criteria, group tables, cumulative excess return chart</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_diagnose.png"><img src="01_DTW_Web_App/full_tab_diagnose.png" alt="Diagnose tab"></a><figcaption>Diagnose tab — Spearman 0.917 volatility proxy finding + scatter chart</figcaption></figure>
+      <figure><a href="01_DTW_Web_App/full_tab_history.png"><img src="01_DTW_Web_App/full_tab_history.png" alt="History tab"></a><figcaption>History tab — persisted run records</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="01_DTW_Web_App/showcase_tab_data.html" target="_blank">Interactive demo · Data tab</a>
+      <a class="btn" href="01_DTW_Web_App/showcase_tab_run.html" target="_blank">Backtest tab</a>
+      <a class="btn" href="01_DTW_Web_App/showcase_tab_diagnose.html" target="_blank">Diagnose tab</a>
+      <a class="btn" href="01_DTW_Web_App/web_index.html" target="_blank">Original frontend HTML</a>
+    </div>
+    <div class="files">Materials: <code>source/</code> (12 Python modules + config + docker-compose + design doc), <code>outputs/</code> (7 charts, 7 CSVs, 3 Markdown reports), 4 full-page PNGs, 4 demo HTMLs.</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>02 · Financial Advisor Multi-Agent System</h2>
+    <div class="meta">5 specialized agents + Flask backend + local LLM (Ollama) + broker API + 776-line responsive frontend</div>
+  </div><span class="tag">AI Delivery</span></div>
+  <div class="pbody">
+    <p class="desc">Orchestrates Sentiment, Technical, Risk, Decision and Execution agents into one analysis report with a simulated trade card. The full-page view below shows both the input panel and the complete results section (normally hidden until an analysis completes).</p>
+    <div class="shots">
+      <figure class="wide"><a href="02_Financial_Advisor_Agent/full_page_preview.png"><img src="02_Financial_Advisor_Agent/full_page_preview.png" alt="Full results page"></a><figcaption>Full-page results view — 5 analysis cards, executive summary, trade execution card</figcaption></figure>
+      <figure><a href="02_Financial_Advisor_Agent/preview.png"><img src="02_Financial_Advisor_Agent/preview.png" alt="Input panel"></a><figcaption>Initial input panel</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="02_Financial_Advisor_Agent/full_page_preview.html" target="_blank">Interactive full-page demo</a>
+      <a class="btn" href="02_Financial_Advisor_Agent/index.html" target="_blank">Original frontend HTML</a>
+    </div>
+    <div class="files">Materials: <code>source/</code> (Flask app, 5 agent modules, orchestrator, data fetcher, broker adapter, simulator, requirements, README), full-page + initial PNGs.</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>03 · Agentic Trading System (React / TypeScript)</h2>
+    <div class="meta">React + TypeScript + Vite · 592-line App.tsx + modular components/services · compiled production build</div>
+  </div><span class="tag">Frontend Engineering</span></div>
+  <div class="pbody">
+    <p class="desc">A production-built multi-agent trading dashboard with market overview, strategy settings, 4 agent status cards, manual trading, trade performance analytics and system logs. Displayed in real-data mode (agents await backend connection).</p>
+    <div class="shots">
+      <figure class="wide"><a href="03_Agentic_Trading_Assistant/preview.png"><img src="03_Agentic_Trading_Assistant/preview.png" alt="React dashboard"></a><figcaption>Complete single-page dashboard capture</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="03_Agentic_Trading_Assistant/dist/index.html" target="_blank">Compiled build (HTTP server required for ES modules)</a>
+    </div>
+    <div class="files">Materials: <code>dist/</code> (compiled JS/CSS/HTML), <code>source/</code> (App.tsx, index.css, README, product spec, backend app.py, configs), full-page PNG.</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>04 · LLM &amp; RAG Model Evaluation</h2>
+    <div class="meta">13 evaluation figures · ROC, confusion matrices, ensemble sweep, prompt/generator diversity</div>
+  </div><span class="tag">AI Evaluation</span></div>
+  <div class="pbody">
+    <p class="desc">Systematic comparison of TF-IDF, DeBERTa and ensemble detectors with per-fold ROC, confusion matrices and threshold sweeps — visual evidence of rigorous ML evaluation and chart design.</p>
+    <div class="shots">
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_model_comparison_bar.png"><img src="04_LLM_RAG_Evaluation/figures/fig_model_comparison_bar.png" alt="Model comparison"></a><figcaption>Model comparison bar chart</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_roc_comparison.png"><img src="04_LLM_RAG_Evaluation/figures/fig_roc_comparison.png" alt="ROC comparison"></a><figcaption>ROC curve comparison</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_ensemble_sweep.png"><img src="04_LLM_RAG_Evaluation/figures/fig_ensemble_sweep.png" alt="Ensemble sweep"></a><figcaption>Ensemble weight sweep</figcaption></figure>
+      <figure><a href="04_LLM_RAG_Evaluation/figures/fig_cm_comparison.png"><img src="04_LLM_RAG_Evaluation/figures/fig_cm_comparison.png" alt="Confusion matrices"></a><figcaption>Confusion matrix comparison</figcaption></figure>
+    </div>
+    <div class="files">Materials: <code>figures/</code> (all 13 PNGs), <code>source/</code> (Python scripts &amp; notebooks).</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>05 · AI UX &amp; Data Visualisation — F1 Pit Stops</h2>
+    <div class="meta">21 visualisation outputs · distributions, correlations, feature importance, prediction scatter, model curves</div>
+  </div><span class="tag">Data Visualisation</span></div>
+  <div class="pbody">
+    <p class="desc">End-to-end exploratory and predictive visualisation built in Jupyter, applying AI UX and data-visualisation design principles to Formula 1 pit-stop analytics.</p>
+    <div class="shots">
+      <figure><a href="05_AI_UX_DataViz/pitstop/03_feature_importance.png"><img src="05_AI_UX_DataViz/pitstop/03_feature_importance.png" alt="Feature importance"></a><figcaption>Feature importance</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/pitstop/01_duration_distribution.png"><img src="05_AI_UX_DataViz/pitstop/01_duration_distribution.png" alt="Duration distribution"></a><figcaption>Pit-stop duration distribution</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/pitstop/04_prediction_scatter.png"><img src="05_AI_UX_DataViz/pitstop/04_prediction_scatter.png" alt="Prediction scatter"></a><figcaption>Prediction scatter</figcaption></figure>
+      <figure><a href="05_AI_UX_DataViz/model_eval/Feature importance.png"><img src="05_AI_UX_DataViz/model_eval/Feature importance.png" alt="Model evaluation"></a><figcaption>Model evaluation</figcaption></figure>
+    </div>
+    <div class="files">Materials: <code>pitstop/</code> (17 PNGs), <code>model_eval/</code> (4 PNGs), <code>source/</code> (3 notebooks). Plus <code>06_Design_Assets/</code> (47 UI/visualisation reference screenshots).</div>
+  </div>
+</section>
+
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>07 · ReproJourney — Agentic AI in Healthcare</h2>
+    <div class="meta">4 role-based frontend apps (Portal / Patient / Clinician / Audit) · 28 real UI evidence captures · multi-agent + RAG + consent + hash-chain audit backend</div>
+  </div><span class="tag">AI Delivery · Full-Stack</span></div>
+  <div class="pbody">
+    <p class="desc">The most complete end-to-end AI delivery in this portfolio: OCR report extraction, structured confirmation cards, rule-based high-risk triage, RAG answers with guideline citations, consent gates, cross-patient 403 isolation and a verified audit hash chain. Four separate frontends serve four roles, backed by Python agent/API/repository services and Docker Postgres.</p>
+    <div class="shots">
+      <figure><a href="07_ReproJourney_Healthcare/login_page.png"><img src="07_ReproJourney_Healthcare/login_page.png" alt="Login page"></a><figcaption>Full portal / login page render (from the real frontend)</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/A1_typed_normal_values_confirmation_card.png"><img src="07_ReproJourney_Healthcare/evidence/A1_typed_normal_values_confirmation_card.png" alt="Confirmation card"></a><figcaption>Patient app — structured extraction &amp; confirmation card</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/D2_four_symptoms_high_risk_notice.png"><img src="07_ReproJourney_Healthcare/evidence/D2_four_symptoms_high_risk_notice.png" alt="High risk notice"></a><figcaption>High-risk triage notice with reasons and care-team details</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/G4_penicillin_allergy_answer.png"><img src="07_ReproJourney_Healthcare/evidence/G4_penicillin_allergy_answer.png" alt="Grounded answer"></a><figcaption>RAG answer grounded in guideline sources with citations</figcaption></figure>
+      <figure><a href="07_ReproJourney_Healthcare/evidence/H8_audit_hash_chain_verified.png"><img src="07_ReproJourney_Healthcare/evidence/H8_audit_hash_chain_verified.png" alt="Audit chain"></a><figcaption>Governance — verified audit hash chain</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="07_ReproJourney_Healthcare/evidence_gallery.html" target="_blank">Full UI evidence gallery · 28 captures</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/frontend/app/index.html" target="_blank">Patient app</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/frontend/clinician/index.html" target="_blank">Clinician app</a>
+      <a class="btn" href="07_ReproJourney_Healthcare/docs/Group_Project_Report.pdf" target="_blank">Project report (PDF)</a>
+    </div>
+    <div class="files">Materials: <code>frontend/</code> (28 files: 4 apps, CSS, JS modules), <code>evidence/</code> (28 full-resolution PNGs from real evaluation records), <code>source/</code> (agents, API, repositories, services, schemas, RAG/knowledge, LLM, DB migrations, scripts, docs, 15 tests), <code>docs/</code> (report, 1.0 architecture, PRD, evaluation sheet, workflow doc).</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>08 · RAG Design Instructor (AI in Architect)</h2>
+    <div class="meta">12 Python modules · 5 Chinese building-code PDFs as knowledge base · template-driven report &amp; PPTX generation</div>
+  </div><span class="tag">RAG / AI Delivery</span></div>
+  <div class="pbody">
+    <p class="desc">A retrieval-augmented assistant over architectural design codes: intent routing and keyword extraction → hybrid retrieval over chunked regulations → chapter generation → template-driven Markdown/PPTX report export. Corresponds to the "AI in Architect" MSc project; the architecture diagram below is rebuilt from the project's own README.</p>
+    <div class="shots">
+      <figure class="wide"><a href="08_RAG_DesignInstructor/architecture.png"><img src="08_RAG_DesignInstructor/architecture.png" alt="Architecture"></a><figcaption>Full system architecture — query → RAG engine → knowledge library &amp; skill system → chapter generator → deliverables</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="08_RAG_DesignInstructor/architecture.html" target="_blank">Interactive architecture page</a>
+      <a class="btn" href="08_RAG_DesignInstructor/source/readme.md" target="_blank">Project README</a>
+      <a class="btn" href="08_RAG_DesignInstructor/templates/栏杆专题汇报.pptx" target="_blank">Sample report template (PPTX)</a>
+    </div>
+    <div class="files">Materials: <code>source/</code> (12 Python modules + config.yaml + readme), <code>templates/</code> (railing-guide config/main.md + PPTX report template). The 5 code PDFs and larger PPTX templates stay in the original project due to size (24 MB / 53 MB).</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>09 · TinyML Fall Detection (Embedded AI)</h2>
+    <div class="meta">Arduino Nano 33 BLE Sense · IMU data collection · 10+ CNN/LSTM notebook iterations · int8 quantised TFLite model + Arduino inference sketch</div>
+  </div><span class="tag">Embedded AI</span></div>
+  <div class="pbody">
+    <p class="desc">On-device fall detection from accelerometer data: BLE data collection, multiple 1D/2D CNN and Conv+LSTM model versions, an optimisation/quantisation pipeline, exported float32 and int8 TFLite models and an <code>.ino</code> inference sketch. This is the Embedded AI project built on the nano 33 BLE Sense board.</p>
+    <div class="shots">
+      <figure><a href="09_TinyML_Fall_Detection/report_cover.png"><img src="09_TinyML_Fall_Detection/report_cover.png" alt="Report cover"></a><figcaption>Project report — first page</figcaption></figure>
+      <figure><a href="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png"><img src="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png" alt="Board"></a><figcaption>Nano 33 BLE Sense board notes</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="09_TinyML_Fall_Detection/source/test/Report_FallDetection_LYS.pdf" target="_blank">Full report (PDF)</a>
+    </div>
+    <div class="files">Materials: <code>source/</code> (50 files — notebooks across ver1.0–ver4.0, <code>.ino</code> sketches, <code>model.h</code>, float32/int8 <code>.tflite</code>, data collection &amp; optimisation scripts, report PDF), 2 preview PNGs.</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>10 · Applied AI Coursework Bundle</h2>
+    <div class="meta">CA6000 / 6001 / 6003 / 6111 / 6121 / 6128 · notebooks, group reports, presentations and visualisation outputs</div>
+  </div><span class="tag">ML &amp; Visualisation</span></div>
+  <div class="pbody">
+    <p class="desc">A consolidated set of MSc coursework builds: Human Action Recognition, supervised tsunami prediction (9 graphs + report + presentation), data governance and bias mitigation, AI ethics &amp; governance frameworks, AI in project management, and 9 deep-learning notebooks (CNNs, RNNs, Transformers, ResNet). Useful as breadth evidence for ML evaluation and chart design.</p>
+    <div class="shots">
+      <figure><a href="10_Applied_AI_Coursework/6001_tsunami/graph/map.png"><img src="10_Applied_AI_Coursework/6001_tsunami/graph/map.png" alt="Tsunami map"></a><figcaption>Tsunami prediction — geographic distribution</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6001_tsunami/graph/correlation.png"><img src="10_Applied_AI_Coursework/6001_tsunami/graph/correlation.png" alt="Correlation"></a><figcaption>Feature correlation matrix</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6003/LC_lending_data.png"><img src="10_Applied_AI_Coursework/6003/LC_lending_data.png" alt="Lending data"></a><figcaption>Data governance — lending-data profiling</figcaption></figure>
+      <figure><a href="10_Applied_AI_Coursework/6111/Top_10_Governance_Frameworks.png"><img src="10_Applied_AI_Coursework/6111/Top_10_Governance_Frameworks.png" alt="Frameworks"></a><figcaption>AI governance frameworks overview</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="10_Applied_AI_Coursework/6001_tsunami/Group_Project_Report.pdf" target="_blank">Tsunami group report (PDF)</a>
+      <a class="btn" href="10_Applied_AI_Coursework/6001_tsunami/Tsunami_Presentation.pptx" target="_blank">Presentation (PPTX)</a>
+      <a class="btn" href="10_Applied_AI_Coursework/6000/Human_Action_Recognition_Report.pdf" target="_blank">Action recognition report</a>
+    </div>
+    <div class="files">Materials: <code>6000/</code> (report, 2 scripts, 11 notebooks), <code>6001_tsunami/</code> (9 graphs, 3 scripts, notebook, report, PPTX), <code>6003/</code> (assignment PPTX, 2 PNGs, baseline notebook), <code>6111/</code>, <code>6121/</code>, <code>6128/</code> (9 notebooks).</div>
+  </div>
+</section>
+
+<section class="project">
+  <div class="phead"><div>
+    <h2>11 · Archive — Pre-2025 Product &amp; Visualisation Work</h2>
+    <div class="meta">2019–2024 · decision-analysis dashboards, data-asset catalogue, Axure prototype system, portfolio PDF</div>
+  </div><span class="tag">Historical Archive</span></div>
+  <div class="pbody">
+    <p class="desc">Historical work from before the MSc: B2B platform UI, dark-theme analytical dashboards and a full Axure prototype system (screen designer, metadata, permissions, reports). <strong>Listed as background material, not a main service direction</strong> — the current focus is design, development and AI delivery in projects 01–10.</p>
+    <div class="shots">
+      <figure><a href="11_Archive_Pre2025/dashboard_decision_analysis.png"><img src="11_Archive_Pre2025/dashboard_decision_analysis.png" alt="Dashboard"></a><figcaption>「数据决策分析」CRM 售后分析大屏 — KPI cards, pie chart, bar chart, trend line</figcaption></figure>
+      <figure><a href="11_Archive_Pre2025/data_asset_catalog.png"><img src="11_Archive_Pre2025/data_asset_catalog.png" alt="Catalogue"></a><figcaption>Data asset management platform — metadata catalogue with tree navigation and pagination</figcaption></figure>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="11_Archive_Pre2025/portfolio_2023.pdf" target="_blank">2023 portfolio PDF</a>
+      <a class="btn" href="11_Archive_Pre2025/README.md" target="_blank">Archive manifest &amp; original Axure paths</a>
+    </div>
+    <div class="files">Materials: 4 interface screenshots, <code>portfolio_2023.pdf</code>, <code>screen_designer_feature_list.xlsx</code>, <code>data_management.xmind</code>, 3 project-notes docs, <code>README.md</code> (lists the 286 MB Axure <code>.rp</code> originals left in place).</div>
+  </div>
+</section>
+
+</main>
+<footer>Yashi Liang · Showcase index · All full-page images open at original resolution on click</footer>
+<div id="lb"><span class="close">×</span><img id="lbimg" src="" alt=""></div>
+<script>
+document.querySelectorAll('figure a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); document.getElementById('lbimg').src = a.getAttribute('href');
+  document.getElementById('lb').style.display = 'flex';
+}));
+document.getElementById('lb').addEventListener('click', () => document.getElementById('lb').style.display = 'none');
+</script>
+</body>
+</html>
