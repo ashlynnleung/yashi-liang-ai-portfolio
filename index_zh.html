@@ -161,11 +161,11 @@
 
 <section class="project finance">
   <div class="phead"><div>
-    <h2>04 · 应用 AI 课程项目与数据可视化</h2>
-    <div class="meta">硕士课程项目、F1 进站策略可视化与 LLM/RAG 模型评估 — notebook、报告、演示与可视化输出</div>
-  </div><span class="tag">机器学习 · AI 评估 · 数据可视化</span></div>
+    <h2>04 · 应用 AI 课程项目与嵌入式 AI</h2>
+    <div class="meta">硕士课程项目、F1 进站策略可视化、LLM/RAG 模型评估与 TinyML 端侧跌倒检测 — notebook、报告、模型与可视化输出</div>
+  </div><span class="tag">机器学习 · AI 评估 · 嵌入式 AI · 数据可视化</span></div>
   <div class="pbody">
-    <p class="desc">硕士课程项目，加上两组专项评估与可视化实践：F1 进站策略分析与 LLM/RAG 模型评估；合并展示以体现 ML 评估、图表设计与视觉叙事的广度。</p>
+    <p class="desc">硕士课程项目，加上三组专项实践：F1 进站策略分析、LLM/RAG 模型评估，以及端侧 TinyML 跌倒检测（CNN/LSTM、int8 TFLite 与 Arduino Nano 33 BLE Sense 推理）；合并展示以体现 ML 评估、模型部署与视觉叙事的广度。</p>
     <div class="subprojects">
 <div class="subproject">
         <div class="subhead"><span class="subnum">子项目 1</span><h3>应用 AI 课程项目合集</h3></div>
@@ -194,7 +194,7 @@
     </div>
     <div class="files">材料：<code>pitstop/</code>（17 张 PNG）、<code>model_eval/</code>（4 张 PNG）、<code>source/</code>（3 个 notebook）。另有 <code>06_Design_Assets/</code>（47 张 UI 与可视化参考截图）。</div></div>
       </div>
-      <div class="subproject">
+<div class="subproject">
         <div class="subhead"><span class="subnum">子项目 3</span><h3>LLM 与 RAG 模型评估</h3></div>
         <div class="pbody"><p class="desc">对 TF-IDF、DeBERTa 与集成检测器做系统对比，含逐折 ROC、混淆矩阵与阈值扫描，是模型评估严谨性与图表设计能力的直观佐证。</p>
     <div class="shots">
@@ -205,17 +205,9 @@
     </div>
     <div class="files">材料：<code>figures/</code>（全部 13 张 PNG）、<code>source/</code>（Python 脚本与 notebook）。</div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="project">
-  <div class="phead"><div>
-    <h2>05 · TinyML 摔倒检测（Embedded AI）</h2>
-    <div class="meta">Arduino Nano 33 BLE Sense · IMU 数据采集 · 10+ 个 CNN / LSTM notebook 迭代 · int8 量化 TFLite 模型 + Arduino 推理 sketch</div>
-  </div><span class="tag">嵌入式 AI</span></div>
-  <div class="pbody">
-    <p class="desc">基于加速度计数据的端侧摔倒检测：BLE 数据采集、1D/2D CNN 与 Conv+LSTM 多版本模型、量化优化流水线、导出的 float32 与 int8 TFLite 模型，以及 <code>.ino</code> 推理 sketch。即简历中基于 nano 33 ble sense 的 Embedded AI 项目。</p>
+      <div class="subproject">
+        <div class="subhead"><span class="subnum">子项目 4</span><h3>TinyML 摔倒检测（Embedded AI）</h3></div>
+        <div class="pbody"><p class="desc">基于加速度计数据的端侧摔倒检测：BLE 数据采集、1D/2D CNN 与 Conv+LSTM 多版本模型、量化优化流水线、导出的 float32 与 int8 TFLite 模型，以及 <code>.ino</code> 推理 sketch。即简历中基于 nano 33 ble sense 的 Embedded AI 项目。</p>
     <div class="shots">
       <figure><a href="09_TinyML_Fall_Detection/report_cover.png"><img src="09_TinyML_Fall_Detection/report_cover.png" alt="报告封面"></a><figcaption>项目报告首页</figcaption></figure>
       <figure><a href="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png"><img src="09_TinyML_Fall_Detection/nano_33_ble_sense_review.png" alt="开发板"></a><figcaption>Nano 33 BLE Sense 开发板笔记</figcaption></figure>
@@ -223,13 +215,15 @@
     <div class="links">
       <a class="btn primary" href="09_TinyML_Fall_Detection/source/test/Report_FallDetection_LYS.pdf" target="_blank">完整报告 PDF</a>
     </div>
-    <div class="files">材料：<code>source/</code>（50 个文件 — ver1.0–ver4.0 的 notebooks、<code>.ino</code>、<code>model.h</code>、float32/int8 <code>.tflite</code>、采集与优化脚本、报告 PDF），2 张预览图。</div>
+    <div class="files">材料：<code>source/</code>（50 个文件 — ver1.0–ver4.0 的 notebooks、<code>.ino</code>、<code>model.h</code>、float32/int8 <code>.tflite</code>、采集与优化脚本、报告 PDF），2 张预览图。</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="project">
   <div class="phead"><div>
-    <h2>06 · 归档 — 2025 年以前的产品与可视化成果</h2>
+    <h2>05 · 归档 — 2025 年以前的产品与可视化成果</h2>
     <div class="meta">2019–2024 · 数据决策大屏、数据资产目录、Axure 原型体系、作品集 PDF</div>
   </div><span class="tag">历史归档</span></div>
   <div class="pbody">
@@ -245,6 +239,7 @@
     <div class="files">材料：4 张界面图、<code>portfolio_2023.pdf</code>、<code>screen_designer_feature_list.xlsx</code>、<code>data_management.xmind</code>、3 份项目说明文档、<code>README.md</code>（列出未复制的 286 MB Axure <code>.rp</code> 原件路径）。</div>
   </div>
 </section>
+
 
 
 
